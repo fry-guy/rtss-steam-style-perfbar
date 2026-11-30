@@ -24,7 +24,7 @@ Three detail levels, each as **Top** (flush with the top edge, the default) and 
 | each folder | `perfbar_atlas.png` | Image atlas: arrows, the coloured section labels (FPS, FG, CPU, GPU, RAM, FAN, PSU, UPS) in Motiva Sans ExtraBold, the red indicator dot |
 | | `preview*.png` | Screenshots (v19) |
 
-1200p layouts are set up for a 20-thread CPU; 1080p layouts for a 16-thread CPU with FAN = CPU fan, a modelled exhaust fan (from a HWiNFO custom sensor) and GPU fan. The layouts reference the atlas by file name only (`EmbeddedImage=perfbar_atlas.png`), so keep the PNG next to the `.ovl`.
+1200p layouts are set up for a 20-thread CPU; 1080p layouts for a 16-thread CPU with FAN = CPU fan, a modelled exhaust fan (from a HWiNFO custom sensor) and GPU fan. The layouts reference the atlas by file name only (`EmbeddedImage=perfbar_atlas.png`), so keep the PNG next to the `.ovl`. **When updating, overwrite any older `perfbar_atlas.png` in the Overlays folder**: an atlas from v20 or earlier has no PSU label or red indicator dot, so those labels silently disappear (the v25 atlas is 304x38 px).
 
 ## Requirements
 
@@ -153,7 +153,7 @@ MSI Afterburner, if installed, has its own OSD hotkeys that can also hide the OS
 
 ## Changelog
 
-- **v25**: Editions renamed by detail level: **Full** (with UPS), **Medium** (UPS removed, ends with `PSU W/%`), **Light** (formerly Lite). Uniform label-to-number gaps everywhere; bars re-centred and no longer than before. Stricter GPU throttle dot (Thermal flag, Power flag held 2 s at ≥95 % TDP, or ≥83 °C). Dots sit above their unit so they can't overlap neighbouring values.
+- **v25**: Editions renamed by detail level: **Full** (with UPS), **Medium** (UPS removed, ends with `PSU W/%`), **Light** (formerly Lite). Uniform label-to-number gaps everywhere; bars re-centred and no longer than before. Stricter GPU throttle dot (Thermal flag, Power flag held 2 s at ≥95 % TDP, or ≥83 °C). Dots sit above their unit so they can't overlap neighbouring values. README: note to replace an older `perfbar_atlas.png` (missing PSU label otherwise).
 - **v23**: Small red indicator dots: CPU/GPU throttling (on the temps), VRAM ≥ 95 % (on VRAM), and GPU- or CPU-limited (on GPU % / CPU %, one at a time, hidden when FPS is capped or no 3D app runs). No colour changes, same bar width.
 - **v22**: PSU watts/load always come from the calibrated CPU + GPU + REST model on both layouts (the UPS reading minus the monitor is only a fallback when sensors are missing); monitor re-measured at 15.6 W ± 2.2 W over 10 on/off cycles.
 - **v21**: Power section relabelled `PSU <W>/<%>  UPS <%>/<min>`; single spaces between fields so the bar is no longer than v20.
