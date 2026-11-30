@@ -1,4 +1,4 @@
-# RTSS Steam-Style Perf Bar (v23)
+# RTSS Steam-Style Perf Bar (v25)
 
 A clone of **Steam's in-game performance overlay** for **RivaTuner Statistics Server (RTSS)**, built with RTSS's OverlayEditor plugin. One slim, centred strip shows FPS with 1-second min/max, frame-generation status with base FPS, a 90-second FPS graph with a red dip line, CPU load with colour-zoned per-core bars, temperatures, clocks, GPU load/temp/VRAM, RAM and, in the Full edition, fans and UPS.
 
@@ -10,23 +10,21 @@ Repo: https://github.com/fry-guy/rtss-steam-style-perfbar
 
 ![Full frame](preview-full.png)
 
-*Screenshots: v19 at 1920x1200 in RTSS's DesktopOverlayHost preview (Full edition, top position). `preview-fg.png` shows the frame-generation state; `preview-lite.png` the Lite edition.*
+*Screenshots: v19 at 1920x1200 in RTSS's DesktopOverlayHost preview (Full edition, top position). `preview-fg.png` shows the frame-generation state; `preview-lite.png` the Light edition.*
 
 ## Editions and files
 
-Every layout comes as **Top** (flush with the top edge, the default) and **Bottom** (flush with the bottom edge).
+Three detail levels, each as **Top** (flush with the top edge, the default) and **Bottom**, for 1920x1200 and 1920x1080:
 
-| Folder | Files | What it is |
+| Folder | Files | What it shows |
 |---|---|---|
-| `Full/` | `SteamStyle-PerfBar-Full-Top-1200p.ovl`, `...-Full-Bottom-1200p.ovl` | Complete bar for 1920x1200 (20-thread CPU, FAN and UPS sections) |
-| `Full/` | `SteamStyle-PerfBar-Full-Top-1080p.ovl`, `...-Full-Bottom-1080p.ovl` | Complete bar for 1920x1080 (16-thread CPU; FAN = CPU fan, a `~` exhaust estimate from a HWiNFO custom sensor, GPU fan) |
-| `Lite/` | `SteamStyle-PerfBar-Lite-Top-1200p.ovl`, `...-Lite-Bottom-1200p.ovl` | Same look without FAN and UPS, centred in both FPS-only and FG states |
-| `Lite/` | `SteamStyle-PerfBar-Lite-Top-1080p.ovl`, `...-Lite-Bottom-1080p.ovl` | As above for 1920x1080 |
-| `Full/`, `Lite/` | `perfbar_atlas.png` | Image atlas: ↑/↓ arrows and the coloured section labels (FPS, FG, CPU, GPU, RAM, FAN, PSU, UPS) in Motiva Sans ExtraBold, plus the red indicator dot |
-| | `preview.png`, `preview-full.png`, `preview-fg.png`, `preview-lite.png` | Screenshots (v19) |
-| `old/` | | Earlier versions (v1, v14–v18) |
+| `Full/` | `Perf Bar - Full - Top - 1200p.ovl`, `... - Full - Bottom - 1200p.ovl`, `... - 1080p.ovl` | Everything: FPS/FG, graph, CPU, GPU, RAM, FAN, `PSU W/%` and `UPS %/min` |
+| `Medium/` | `Perf Bar - Medium - Top - 1200p.ovl`, ... | As Full without the UPS section (ends with `PSU W/%`) |
+| `Light/` | `Perf Bar - Light - Top - 1200p.ovl`, ... | FPS/FG, graph, CPU, GPU, RAM only (no FAN or power), centred in both FPS-only and FG states |
+| each folder | `perfbar_atlas.png` | Image atlas: arrows, the coloured section labels (FPS, FG, CPU, GPU, RAM, FAN, PSU, UPS) in Motiva Sans ExtraBold, the red indicator dot |
+| | `preview*.png` | Screenshots (v19) |
 
-The layouts reference the atlas by file name only (`EmbeddedImage=perfbar_atlas.png`), so keep the PNG next to the `.ovl`.
+1200p layouts are set up for a 20-thread CPU; 1080p layouts for a 16-thread CPU with FAN = CPU fan, a modelled exhaust fan (from a HWiNFO custom sensor) and GPU fan. The layouts reference the atlas by file name only (`EmbeddedImage=perfbar_atlas.png`), so keep the PNG next to the `.ovl`.
 
 ## Requirements
 
@@ -41,7 +39,7 @@ The layouts reference the atlas by file name only (`EmbeddedImage=perfbar_atlas.
 
 OverlayEditor binds each HWiNFO value by **original** reading name (e.g. `Total CPU Utility`, `P-core 0 Utility`, `CPU Package`, `GPU Core Load`, `GPU Memory Allocated`, `Physical Memory Used`, `GPU Fan1`, `GPU Fan2`, `Charge Level`, `Estimated Runtime`). HWiNFO exports the original label next to any custom label you set, and OverlayEditor matches the original. So renaming a reading in HWiNFO doesn't help: bind to the name HWiNFO shows after resetting labels. If a value shows N/A, open **Layouts > Edit > Data sources** and point it at the matching reading in your own sensor list. Per-core bars use one source per logical thread (`U0`…); add or remove sources and bars to match your CPU.
 
-The 1080p Full edition shows a fan without a real sensor as an **estimate** from a HWiNFO **custom sensor** whose name starts with `~` (`~Exhaust Fan Duty`); the bar prints it with a `~` prefix. Create your own with HWiNFO's custom-sensor feature, point the source at a real fan reading, or use Lite.
+The 1080p Full edition shows a fan without a real sensor as an **estimate** from a HWiNFO **custom sensor** whose name starts with `~` (`~Exhaust Fan Duty`); the bar prints it with a `~` prefix. Create your own with HWiNFO's custom-sensor feature, point the source at a real fan reading, or use Medium or Light.
 
 ## Fonts
 
@@ -54,7 +52,7 @@ Turn **On-Screen Display shadow off** in RTSS (Global and per-game profiles): th
 ## Install
 
 1. Install RTSS 7.3.7+ and HWiNFO64. In HWiNFO, open *Settings* and tick **Shared Memory Support**.
-2. Pick Full or Lite, Top or Bottom, and your resolution. Copy that `.ovl` **and** `perfbar_atlas.png` into
+2. Pick Full, Medium or Light, Top or Bottom, and your resolution. Copy that `.ovl` **and** `perfbar_atlas.png` into
    `C:\Program Files (x86)\RivaTuner Statistics Server\Plugins\Client\Overlays\`
 3. In RTSS, open **Setup > Plugins**, tick **OverlayEditor.dll** and **HotkeyHandler.dll**, then double-click OverlayEditor.
 4. In OverlayEditor choose **File > Load** and pick the `.ovl`. It becomes the active layout immediately, without restarting RTSS or the game.
@@ -75,7 +73,7 @@ Turn **On-Screen Display shadow off** in RTSS (Global and per-game profiles): th
 | **GPU** | Load, temperature, VRAM used/total |
 | **RAM** | Used/total |
 | **FAN** *(Full)* | CPU, exhaust ↑ / intake ↓, GPU (the higher of the two GPU fans) |
-| **PSU / UPS** *(Full)* | `PSU <W>/<%>`: the PC's own estimated wall power and PSU load (DC output ÷ rated watts); `UPS <%>/<min>`: UPS battery charge and runtime |
+| **PSU** *(Full, Medium)* / **UPS** *(Full)* | `PSU <W>/<%>`: the PC's own estimated wall power and PSU load (DC output ÷ rated watts); `UPS <%>/<min>`: UPS battery charge and runtime |
 
 Values are white and only the labels are coloured. Numbers sit in fixed-width slots so the bar doesn't jitter.
 
@@ -106,14 +104,18 @@ Most PSUs have no telemetry and a UPS reports only its total load, so the Full l
 
 The constants were calibrated against the UPS's own power reading with idle, CPU-only, GPU-only and combined load steps. On the 1200p system the model stayed within about 3 % of the measured wall power. To adapt it to your PC, edit REST, the rating and the efficiency coefficients in the `PCdc`, `PSUEff` and `PSULoad` data sources.
 
-### Red indicator dots (v23)
+### Uniform label spacing (v25)
 
-Small red dots appear just above and right of a value to flag a limit. They are separate overlay layers, so the numbers keep their colour and the bar keeps its width. Each dot needs its condition for about 1 s to appear and clears about 2 s after it ends.
+Every section label has the same gap before its first number. The gap is a transparent atlas spacer (`<I=w,19,0,19,w,19>`) instead of a space: 2 px where the number slot usually has an empty leading digit (FPS, FG, CPU, GPU), 13 px where it's usually full (RAM, FAN, PSU, UPS).
+
+### Red indicator dots (v23, updated v25)
+
+Small red dots appear above the unit of a value (%, °C, GB) to flag a limit, so they never overlap a neighbouring number. They are separate overlay layers, so the numbers keep their colour and the bar keeps its width. Each dot needs its condition for about 1 s to appear and clears about 2 s after it ends.
 
 | Dot on | Meaning | Source |
 |---|---|---|
 | CPU temp | CPU is throttling | HWiNFO CPU *Package/Ring Thermal Throttling*, *IA: PROCHOT*, or a power-limit flag (*Package/Ring Power Limit Exceeded*, *IA: Package-Level RAPL/PBM PL1* / *PL2,PL3*) while package power is ≥ 95 % of PL1 (so a static PL cap, e.g. from ThrottleStop, counts when it's actually hit) |
-| GPU temp | GPU is throttling | HWiNFO GPU *Performance Limit – Power* / *– Thermal* (idle and utilisation limit reasons are ignored) |
+| GPU temp | GPU is throttling | HWiNFO GPU *Performance Limit – Thermal*; or *Performance Limit – Power* held for at least 2 s while *Total GPU Power [% of TDP]* is 95 % or more; or GPU temperature 83 °C or more. Utilisation, voltage and idle limit reasons are ignored |
 | VRAM | VRAM nearly full | VRAM used ≥ 95 % of total |
 | GPU % | GPU-limited | GPU load ≥ 95 % (2-second average) |
 | CPU % | CPU-limited | GPU load < 85 % and busiest thread ≥ 90 % |
@@ -151,6 +153,7 @@ MSI Afterburner, if installed, has its own OSD hotkeys that can also hide the OS
 
 ## Changelog
 
+- **v25**: Editions renamed by detail level: **Full** (with UPS), **Medium** (UPS removed, ends with `PSU W/%`), **Light** (formerly Lite). Uniform label-to-number gaps everywhere; bars re-centred and no longer than before. Stricter GPU throttle dot (Thermal flag, Power flag held 2 s at ≥95 % TDP, or ≥83 °C). Dots sit above their unit so they can't overlap neighbouring values.
 - **v23**: Small red indicator dots: CPU/GPU throttling (on the temps), VRAM ≥ 95 % (on VRAM), and GPU- or CPU-limited (on GPU % / CPU %, one at a time, hidden when FPS is capped or no 3D app runs). No colour changes, same bar width.
 - **v22**: PSU watts/load always come from the calibrated CPU + GPU + REST model on both layouts (the UPS reading minus the monitor is only a fallback when sensors are missing); monitor re-measured at 15.6 W ± 2.2 W over 10 on/off cycles.
 - **v21**: Power section relabelled `PSU <W>/<%>  UPS <%>/<min>`; single spaces between fields so the bar is no longer than v20.

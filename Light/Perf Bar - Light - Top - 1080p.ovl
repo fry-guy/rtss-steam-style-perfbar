@@ -5,14 +5,14 @@ FontHeight=-16
 FontWeight=400
 ZoomRatio=1
 [Settings]
-Name=SteamStyle-PerfBar-Lite-Bottom-1200p
+Name=Perf Bar - Light - Top - 1080p
 EnvVars=
 RefreshPeriod=1000
 LockUserSettings=1
 EmbeddedImage=perfbar_atlas.png
 PingAddr=
 [General]
-Sources=150
+Sources=129
 Tables=0
 Layers=24
 [Source0]
@@ -116,7 +116,7 @@ Formula=
 Provider=HwInfo
 SensorInst=0
 ReadingType=7
-ReadingName=P-core 0 Utility
+ReadingName=Core 0 T0 Utility
 [Source14]
 Name=U1
 Units=%
@@ -125,7 +125,7 @@ Formula=
 Provider=HwInfo
 SensorInst=0
 ReadingType=7
-ReadingName=P-core 1 Utility
+ReadingName=Core 0 T1 Utility
 [Source15]
 Name=U2
 Units=%
@@ -134,7 +134,7 @@ Formula=
 Provider=HwInfo
 SensorInst=0
 ReadingType=7
-ReadingName=E-core 2 Utility
+ReadingName=Core 1 T0 Utility
 [Source16]
 Name=U3
 Units=%
@@ -143,7 +143,7 @@ Formula=
 Provider=HwInfo
 SensorInst=0
 ReadingType=7
-ReadingName=E-core 3 Utility
+ReadingName=Core 1 T1 Utility
 [Source17]
 Name=U4
 Units=%
@@ -152,7 +152,7 @@ Formula=
 Provider=HwInfo
 SensorInst=0
 ReadingType=7
-ReadingName=E-core 4 Utility
+ReadingName=Core 2 T0 Utility
 [Source18]
 Name=U5
 Units=%
@@ -161,7 +161,7 @@ Formula=
 Provider=HwInfo
 SensorInst=0
 ReadingType=7
-ReadingName=E-core 5 Utility
+ReadingName=Core 2 T1 Utility
 [Source19]
 Name=U6
 Units=%
@@ -170,7 +170,7 @@ Formula=
 Provider=HwInfo
 SensorInst=0
 ReadingType=7
-ReadingName=P-core 6 Utility
+ReadingName=Core 3 T0 Utility
 [Source20]
 Name=U7
 Units=%
@@ -179,7 +179,7 @@ Formula=
 Provider=HwInfo
 SensorInst=0
 ReadingType=7
-ReadingName=P-core 7 Utility
+ReadingName=Core 3 T1 Utility
 [Source21]
 Name=U8
 Units=%
@@ -188,7 +188,7 @@ Formula=
 Provider=HwInfo
 SensorInst=0
 ReadingType=7
-ReadingName=P-core 8 Utility
+ReadingName=Core 4 T0 Utility
 [Source22]
 Name=U9
 Units=%
@@ -197,7 +197,7 @@ Formula=
 Provider=HwInfo
 SensorInst=0
 ReadingType=7
-ReadingName=P-core 9 Utility
+ReadingName=Core 4 T1 Utility
 [Source23]
 Name=U10
 Units=%
@@ -206,7 +206,7 @@ Formula=
 Provider=HwInfo
 SensorInst=0
 ReadingType=7
-ReadingName=E-core 10 Utility
+ReadingName=Core 5 T0 Utility
 [Source24]
 Name=U11
 Units=%
@@ -215,7 +215,7 @@ Formula=
 Provider=HwInfo
 SensorInst=0
 ReadingType=7
-ReadingName=E-core 11 Utility
+ReadingName=Core 5 T1 Utility
 [Source25]
 Name=U12
 Units=%
@@ -224,7 +224,7 @@ Formula=
 Provider=HwInfo
 SensorInst=0
 ReadingType=7
-ReadingName=E-core 12 Utility
+ReadingName=Core 6 T0 Utility
 [Source26]
 Name=U13
 Units=%
@@ -233,7 +233,7 @@ Formula=
 Provider=HwInfo
 SensorInst=0
 ReadingType=7
-ReadingName=E-core 13 Utility
+ReadingName=Core 6 T1 Utility
 [Source27]
 Name=U14
 Units=%
@@ -242,7 +242,7 @@ Formula=
 Provider=HwInfo
 SensorInst=0
 ReadingType=7
-ReadingName=E-core 14 Utility
+ReadingName=Core 7 T0 Utility
 [Source28]
 Name=U15
 Units=%
@@ -251,331 +251,239 @@ Formula=
 Provider=HwInfo
 SensorInst=0
 ReadingType=7
-ReadingName=E-core 15 Utility
+ReadingName=Core 7 T1 Utility
 [Source29]
-Name=U16
-Units=%
-Format=%.0f
-Formula=
-Provider=HwInfo
-SensorInst=0
-ReadingType=7
-ReadingName=E-core 16 Utility
-[Source30]
-Name=U17
-Units=%
-Format=%.0f
-Formula=
-Provider=HwInfo
-SensorInst=0
-ReadingType=7
-ReadingName=E-core 17 Utility
-[Source31]
-Name=U18
-Units=%
-Format=%.0f
-Formula=
-Provider=HwInfo
-SensorInst=0
-ReadingType=7
-ReadingName=P-core 18 Utility
-[Source32]
-Name=U19
-Units=%
-Format=%.0f
-Formula=
-Provider=HwInfo
-SensorInst=0
-ReadingType=7
-ReadingName=P-core 19 Utility
-[Source33]
 Name=UMax
 Units=%
 Format=%.0f
-Formula=max(U0, max(U1, max(U2, max(U3, max(U4, max(U5, max(U6, max(U7, max(U8, max(U9, max(U10, max(U11, max(U12, max(U13, max(U14, max(U15, max(U16, max(U17, max(U18, U19)))))))))))))))))))
+Formula=max(U0, max(U1, max(U2, max(U3, max(U4, max(U5, max(U6, max(U7, max(U8, max(U9, max(U10, max(U11, max(U12, max(U13, max(U14, U15)))))))))))))))
 Provider=HAL
 ID=Stub
-[Source34]
+[Source30]
 Name=G0
 Units=%
 Format=%.0f
 Formula=min(U0, 60)
 Provider=HAL
 ID=Stub
-[Source35]
+[Source31]
 Name=G1
 Units=%
 Format=%.0f
 Formula=min(U1, 60)
 Provider=HAL
 ID=Stub
-[Source36]
+[Source32]
 Name=G2
 Units=%
 Format=%.0f
 Formula=min(U2, 60)
 Provider=HAL
 ID=Stub
-[Source37]
+[Source33]
 Name=G3
 Units=%
 Format=%.0f
 Formula=min(U3, 60)
 Provider=HAL
 ID=Stub
-[Source38]
+[Source34]
 Name=G4
 Units=%
 Format=%.0f
 Formula=min(U4, 60)
 Provider=HAL
 ID=Stub
-[Source39]
+[Source35]
 Name=G5
 Units=%
 Format=%.0f
 Formula=min(U5, 60)
 Provider=HAL
 ID=Stub
-[Source40]
+[Source36]
 Name=G6
 Units=%
 Format=%.0f
 Formula=min(U6, 60)
 Provider=HAL
 ID=Stub
-[Source41]
+[Source37]
 Name=G7
 Units=%
 Format=%.0f
 Formula=min(U7, 60)
 Provider=HAL
 ID=Stub
-[Source42]
+[Source38]
 Name=G8
 Units=%
 Format=%.0f
 Formula=min(U8, 60)
 Provider=HAL
 ID=Stub
-[Source43]
+[Source39]
 Name=G9
 Units=%
 Format=%.0f
 Formula=min(U9, 60)
 Provider=HAL
 ID=Stub
-[Source44]
+[Source40]
 Name=G10
 Units=%
 Format=%.0f
 Formula=min(U10, 60)
 Provider=HAL
 ID=Stub
-[Source45]
+[Source41]
 Name=G11
 Units=%
 Format=%.0f
 Formula=min(U11, 60)
 Provider=HAL
 ID=Stub
-[Source46]
+[Source42]
 Name=G12
 Units=%
 Format=%.0f
 Formula=min(U12, 60)
 Provider=HAL
 ID=Stub
-[Source47]
+[Source43]
 Name=G13
 Units=%
 Format=%.0f
 Formula=min(U13, 60)
 Provider=HAL
 ID=Stub
-[Source48]
+[Source44]
 Name=G14
 Units=%
 Format=%.0f
 Formula=min(U14, 60)
 Provider=HAL
 ID=Stub
-[Source49]
+[Source45]
 Name=G15
 Units=%
 Format=%.0f
 Formula=min(U15, 60)
 Provider=HAL
 ID=Stub
-[Source50]
-Name=G16
-Units=%
-Format=%.0f
-Formula=min(U16, 60)
-Provider=HAL
-ID=Stub
-[Source51]
-Name=G17
-Units=%
-Format=%.0f
-Formula=min(U17, 60)
-Provider=HAL
-ID=Stub
-[Source52]
-Name=G18
-Units=%
-Format=%.0f
-Formula=min(U18, 60)
-Provider=HAL
-ID=Stub
-[Source53]
-Name=G19
-Units=%
-Format=%.0f
-Formula=min(U19, 60)
-Provider=HAL
-ID=Stub
-[Source54]
+[Source46]
 Name=V0
 Units=%
 Format=%.0f
 Formula=U0 + 0
 Provider=HAL
 ID=Stub
-[Source55]
+[Source47]
 Name=V1
 Units=%
 Format=%.0f
 Formula=U1 + 0
 Provider=HAL
 ID=Stub
-[Source56]
+[Source48]
 Name=V2
 Units=%
 Format=%.0f
 Formula=U2 + 0
 Provider=HAL
 ID=Stub
-[Source57]
+[Source49]
 Name=V3
 Units=%
 Format=%.0f
 Formula=U3 + 0
 Provider=HAL
 ID=Stub
-[Source58]
+[Source50]
 Name=V4
 Units=%
 Format=%.0f
 Formula=U4 + 0
 Provider=HAL
 ID=Stub
-[Source59]
+[Source51]
 Name=V5
 Units=%
 Format=%.0f
 Formula=U5 + 0
 Provider=HAL
 ID=Stub
-[Source60]
+[Source52]
 Name=V6
 Units=%
 Format=%.0f
 Formula=U6 + 0
 Provider=HAL
 ID=Stub
-[Source61]
+[Source53]
 Name=V7
 Units=%
 Format=%.0f
 Formula=U7 + 0
 Provider=HAL
 ID=Stub
-[Source62]
+[Source54]
 Name=V8
 Units=%
 Format=%.0f
 Formula=U8 + 0
 Provider=HAL
 ID=Stub
-[Source63]
+[Source55]
 Name=V9
 Units=%
 Format=%.0f
 Formula=U9 + 0
 Provider=HAL
 ID=Stub
-[Source64]
+[Source56]
 Name=V10
 Units=%
 Format=%.0f
 Formula=U10 + 0
 Provider=HAL
 ID=Stub
-[Source65]
+[Source57]
 Name=V11
 Units=%
 Format=%.0f
 Formula=U11 + 0
 Provider=HAL
 ID=Stub
-[Source66]
+[Source58]
 Name=V12
 Units=%
 Format=%.0f
 Formula=U12 + 0
 Provider=HAL
 ID=Stub
-[Source67]
+[Source59]
 Name=V13
 Units=%
 Format=%.0f
 Formula=U13 + 0
 Provider=HAL
 ID=Stub
-[Source68]
+[Source60]
 Name=V14
 Units=%
 Format=%.0f
 Formula=U14 + 0
 Provider=HAL
 ID=Stub
-[Source69]
+[Source61]
 Name=V15
 Units=%
 Format=%.0f
 Formula=U15 + 0
 Provider=HAL
 ID=Stub
-[Source70]
-Name=V16
-Units=%
-Format=%.0f
-Formula=U16 + 0
-Provider=HAL
-ID=Stub
-[Source71]
-Name=V17
-Units=%
-Format=%.0f
-Formula=U17 + 0
-Provider=HAL
-ID=Stub
-[Source72]
-Name=V18
-Units=%
-Format=%.0f
-Formula=U18 + 0
-Provider=HAL
-ID=Stub
-[Source73]
-Name=V19
-Units=%
-Format=%.0f
-Formula=U19 + 0
-Provider=HAL
-ID=Stub
-[Source74]
+[Source62]
 Name=K0
 Units=MHz
 Format=%.0f
@@ -583,8 +491,8 @@ Formula=
 Provider=HwInfo
 SensorInst=0
 ReadingType=6
-ReadingName=P-core 0 Clock
-[Source75]
+ReadingName=Core 0 Clock
+[Source63]
 Name=K1
 Units=MHz
 Format=%.0f
@@ -592,8 +500,8 @@ Formula=
 Provider=HwInfo
 SensorInst=0
 ReadingType=6
-ReadingName=P-core 1 Clock
-[Source76]
+ReadingName=Core 1 Clock
+[Source64]
 Name=K2
 Units=MHz
 Format=%.0f
@@ -601,8 +509,8 @@ Formula=
 Provider=HwInfo
 SensorInst=0
 ReadingType=6
-ReadingName=P-core 6 Clock
-[Source77]
+ReadingName=Core 2 Clock
+[Source65]
 Name=K3
 Units=MHz
 Format=%.0f
@@ -610,8 +518,8 @@ Formula=
 Provider=HwInfo
 SensorInst=0
 ReadingType=6
-ReadingName=P-core 7 Clock
-[Source78]
+ReadingName=Core 3 Clock
+[Source66]
 Name=K4
 Units=MHz
 Format=%.0f
@@ -619,8 +527,8 @@ Formula=
 Provider=HwInfo
 SensorInst=0
 ReadingType=6
-ReadingName=P-core 8 Clock
-[Source79]
+ReadingName=Core 4 Clock
+[Source67]
 Name=K5
 Units=MHz
 Format=%.0f
@@ -628,8 +536,8 @@ Formula=
 Provider=HwInfo
 SensorInst=0
 ReadingType=6
-ReadingName=P-core 9 Clock
-[Source80]
+ReadingName=Core 5 Clock
+[Source68]
 Name=K6
 Units=MHz
 Format=%.0f
@@ -637,8 +545,8 @@ Formula=
 Provider=HwInfo
 SensorInst=0
 ReadingType=6
-ReadingName=P-core 18 Clock
-[Source81]
+ReadingName=Core 6 Clock
+[Source69]
 Name=K7
 Units=MHz
 Format=%.0f
@@ -646,24 +554,15 @@ Formula=
 Provider=HwInfo
 SensorInst=0
 ReadingType=6
-ReadingName=P-core 19 Clock
-[Source82]
-Name=KE
-Units=MHz
-Format=%.0f
-Formula=
-Provider=HwInfo
-SensorInst=0
-ReadingType=6
-ReadingName=E-core 2 Clock
-[Source83]
+ReadingName=Core 7 Clock
+[Source70]
 Name=ClkAvg
 Units=GHz
 Format=%.2f
-Formula=(K0 + K1 + K2 + K3 + K4 + K5 + K6 + K7 + 12 * KE) / 20000
+Formula=(K0 + K1 + K2 + K3 + K4 + K5 + K6 + K7) / 8000
 Provider=HAL
 ID=Stub
-[Source84]
+[Source71]
 Name=F0
 Units=MHz
 Format=%.0f
@@ -671,8 +570,8 @@ Formula=
 Provider=HwInfo
 SensorInst=0
 ReadingType=6
-ReadingName=P-core 0 Effective Clock
-[Source85]
+ReadingName=Core 0 T0 Effective Clock
+[Source72]
 Name=F1
 Units=MHz
 Format=%.0f
@@ -680,8 +579,8 @@ Formula=
 Provider=HwInfo
 SensorInst=0
 ReadingType=6
-ReadingName=P-core 1 Effective Clock
-[Source86]
+ReadingName=Core 1 T0 Effective Clock
+[Source73]
 Name=F2
 Units=MHz
 Format=%.0f
@@ -689,8 +588,8 @@ Formula=
 Provider=HwInfo
 SensorInst=0
 ReadingType=6
-ReadingName=P-core 6 Effective Clock
-[Source87]
+ReadingName=Core 2 T0 Effective Clock
+[Source74]
 Name=F3
 Units=MHz
 Format=%.0f
@@ -698,8 +597,8 @@ Formula=
 Provider=HwInfo
 SensorInst=0
 ReadingType=6
-ReadingName=P-core 7 Effective Clock
-[Source88]
+ReadingName=Core 3 T0 Effective Clock
+[Source75]
 Name=F4
 Units=MHz
 Format=%.0f
@@ -707,8 +606,8 @@ Formula=
 Provider=HwInfo
 SensorInst=0
 ReadingType=6
-ReadingName=P-core 8 Effective Clock
-[Source89]
+ReadingName=Core 4 T0 Effective Clock
+[Source76]
 Name=F5
 Units=MHz
 Format=%.0f
@@ -716,8 +615,8 @@ Formula=
 Provider=HwInfo
 SensorInst=0
 ReadingType=6
-ReadingName=P-core 9 Effective Clock
-[Source90]
+ReadingName=Core 5 T0 Effective Clock
+[Source77]
 Name=F6
 Units=MHz
 Format=%.0f
@@ -725,8 +624,8 @@ Formula=
 Provider=HwInfo
 SensorInst=0
 ReadingType=6
-ReadingName=P-core 18 Effective Clock
-[Source91]
+ReadingName=Core 6 T0 Effective Clock
+[Source78]
 Name=F7
 Units=MHz
 Format=%.0f
@@ -734,15 +633,15 @@ Formula=
 Provider=HwInfo
 SensorInst=0
 ReadingType=6
-ReadingName=P-core 19 Effective Clock
-[Source92]
+ReadingName=Core 7 T0 Effective Clock
+[Source79]
 Name=ClkTop
 Units=GHz
 Format=%.2f
 Formula=max(F0, max(F1, max(F2, max(F3, max(F4, max(F5, max(F6, F7))))))) / 1000
 Provider=HAL
 ID=Stub
-[Source93]
+[Source80]
 Name=CPUTemp
 Units=?C
 Format=%.0f
@@ -751,57 +650,57 @@ Provider=HwInfo
 SensorInst=0
 ReadingType=1
 ReadingName=CPU Package
-[Source94]
+[Source81]
 Name=GPUUse
 Units=%
 Format=%.0f
 Formula=
 Provider=HwInfo
-SensorInst=40
+SensorInst=20
 ReadingType=7
 ReadingName=GPU Core Load
-[Source95]
+[Source82]
 Name=GPUTemp
 Units=?C
 Format=%.0f
 Formula=
 Provider=HwInfo
-SensorInst=40
+SensorInst=20
 ReadingType=1
 ReadingName=GPU Temperature
-[Source96]
+[Source83]
 Name=VRAMUsedMB
 Units=MB
 Format=%.0f
 Formula=
 Provider=HwInfo
-SensorInst=40
+SensorInst=20
 ReadingType=8
 ReadingName=GPU Memory Allocated
-[Source97]
+[Source84]
 Name=VRAMFreeMB
 Units=MB
 Format=%.0f
 Formula=
 Provider=HwInfo
-SensorInst=40
+SensorInst=20
 ReadingType=8
 ReadingName=GPU Memory Available
-[Source98]
+[Source85]
 Name=VRAMUsed
 Units=GB
 Format=%.1f
 Formula=VRAMUsedMB / 1024
 Provider=HAL
 ID=Stub
-[Source99]
+[Source86]
 Name=VRAMTotal
 Units=GB
 Format=%.1f
 Formula=(VRAMUsedMB + VRAMFreeMB) / 1024
 Provider=HAL
 ID=Stub
-[Source100]
+[Source87]
 Name=RAMUsedMB
 Units=MB
 Format=%.0f
@@ -810,7 +709,7 @@ Provider=HwInfo
 SensorInst=0
 ReadingType=8
 ReadingName=Physical Memory Used
-[Source101]
+[Source88]
 Name=RAMFreeMB
 Units=MB
 Format=%.0f
@@ -819,66 +718,57 @@ Provider=HwInfo
 SensorInst=0
 ReadingType=8
 ReadingName=Physical Memory Available
-[Source102]
+[Source89]
 Name=RAMUsed
 Units=GB
 Format=%.1f
 Formula=RAMUsedMB / 1024
 Provider=HAL
 ID=Stub
-[Source103]
+[Source90]
 Name=RAMTotal
 Units=GB
 Format=%.1f
 Formula=(RAMUsedMB + RAMFreeMB) / 1024
 Provider=HAL
 ID=Stub
-[Source104]
-Name=FanCPU
+[Source91]
+Name=FanCPUe
 Units=%
 Format=%.0f
 Formula=
 Provider=HwInfo
-SensorInst=0
-ReadingType=3
-ReadingName=CPU
-[Source105]
-Name=FanExh
+SensorInst=1
+ReadingType=8
+ReadingName=~CPU Fan Duty
+[Source92]
+Name=FanSYSe
 Units=%
 Format=%.0f
 Formula=
 Provider=HwInfo
-SensorInst=0
-ReadingType=3
-ReadingName=Chassis1
-[Source106]
-Name=FanInt
-Units=%
-Format=%.0f
-Formula=
-Provider=HwInfo
-SensorInst=0
-ReadingType=3
-ReadingName=AIO Pump
-[Source107]
+SensorInst=1
+ReadingType=8
+ReadingName=~Exhaust Fan Duty
+[Source93]
 Name=FanGPU1
 Units=%
 Format=%.0f
 Formula=
 Provider=HwInfo
-SensorInst=40
+SensorInst=20
 ReadingType=8
 ReadingName=GPU Fan1
-[Source108]
+[Source94]
 Name=FanGPU2
 Units=%
 Format=%.0f
 Formula=
 Provider=HwInfo
-SensorInst=40
+SensorInst=20
 ReadingType=8
 ReadingName=GPU Fan2
-[Source109]
+[Source95]
 Name=UPSW
 Units=W
 Format=%.0f
@@ -887,7 +777,7 @@ Provider=HwInfo
 SensorInst=0
 ReadingType=5
 ReadingName=UPS Load
-[Source110]
+[Source96]
 Name=UPSLoad
 Units=%
 Format=%.0f
@@ -896,7 +786,7 @@ Provider=HwInfo
 SensorInst=0
 ReadingType=7
 ReadingName=UPS Load
-[Source111]
+[Source97]
 Name=UPSBat
 Units=%
 Format=%.0f
@@ -905,7 +795,7 @@ Provider=HwInfo
 SensorInst=0
 ReadingType=7
 ReadingName=Charge Level
-[Source112]
+[Source98]
 Name=UPSRun
 Units=min
 Format=%.0f
@@ -914,259 +804,212 @@ Provider=HwInfo
 SensorInst=0
 ReadingType=8
 ReadingName=Estimated Runtime
-[Source113]
+[Source99]
 Name=PUM2
 Units=
 Format=%.0f
 Formula=validate(UMax) ? (UMax < 100) : 0
 Provider=HAL
 ID=Stub
-[Source114]
+[Source100]
 Name=PUM1
 Units=
 Format=%.0f
 Formula=validate(UMax) ? (UMax < 10) : 0
 Provider=HAL
 ID=Stub
-[Source115]
+[Source101]
 Name=PLo2
 Units=
 Format=%.0f
 Formula=validate(FPSLo) ? (FPSLo < 100) : 0
 Provider=HAL
 ID=Stub
-[Source116]
+[Source102]
 Name=PLo1
 Units=
 Format=%.0f
 Formula=validate(FPSLo) ? (FPSLo < 10) : 0
 Provider=HAL
 ID=Stub
-[Source117]
+[Source103]
 Name=PHi2
 Units=
 Format=%.0f
 Formula=validate(FPSHi) ? (FPSHi < 100) : 0
 Provider=HAL
 ID=Stub
-[Source118]
+[Source104]
 Name=PHi1
 Units=
 Format=%.0f
 Formula=validate(FPSHi) ? (FPSHi < 10) : 0
 Provider=HAL
 ID=Stub
-[Source119]
-Name=PFE2
-Units=
-Format=%.0f
-Formula=validate(FanExh) ? (FanExh < 100) : 0
-Provider=HAL
-ID=Stub
-[Source120]
-Name=PFE1
-Units=
-Format=%.0f
-Formula=validate(FanExh) ? (FanExh < 10) : 0
-Provider=HAL
-ID=Stub
-[Source121]
-Name=PFI2
-Units=
-Format=%.0f
-Formula=validate(FanInt) ? (FanInt < 100) : 0
-Provider=HAL
-ID=Stub
-[Source122]
-Name=PFI1
-Units=
-Format=%.0f
-Formula=validate(FanInt) ? (FanInt < 10) : 0
-Provider=HAL
-ID=Stub
-[Source123]
+[Source105]
 Name=Y0
 Units=%
 Format=%.0f
 Formula=min(U0, 85)
 Provider=HAL
 ID=Stub
-[Source124]
+[Source106]
 Name=Y1
 Units=%
 Format=%.0f
 Formula=min(U1, 85)
 Provider=HAL
 ID=Stub
-[Source125]
+[Source107]
 Name=Y2
 Units=%
 Format=%.0f
 Formula=min(U2, 85)
 Provider=HAL
 ID=Stub
-[Source126]
+[Source108]
 Name=Y3
 Units=%
 Format=%.0f
 Formula=min(U3, 85)
 Provider=HAL
 ID=Stub
-[Source127]
+[Source109]
 Name=Y4
 Units=%
 Format=%.0f
 Formula=min(U4, 85)
 Provider=HAL
 ID=Stub
-[Source128]
+[Source110]
 Name=Y5
 Units=%
 Format=%.0f
 Formula=min(U5, 85)
 Provider=HAL
 ID=Stub
-[Source129]
+[Source111]
 Name=Y6
 Units=%
 Format=%.0f
 Formula=min(U6, 85)
 Provider=HAL
 ID=Stub
-[Source130]
+[Source112]
 Name=Y7
 Units=%
 Format=%.0f
 Formula=min(U7, 85)
 Provider=HAL
 ID=Stub
-[Source131]
+[Source113]
 Name=Y8
 Units=%
 Format=%.0f
 Formula=min(U8, 85)
 Provider=HAL
 ID=Stub
-[Source132]
+[Source114]
 Name=Y9
 Units=%
 Format=%.0f
 Formula=min(U9, 85)
 Provider=HAL
 ID=Stub
-[Source133]
+[Source115]
 Name=Y10
 Units=%
 Format=%.0f
 Formula=min(U10, 85)
 Provider=HAL
 ID=Stub
-[Source134]
+[Source116]
 Name=Y11
 Units=%
 Format=%.0f
 Formula=min(U11, 85)
 Provider=HAL
 ID=Stub
-[Source135]
+[Source117]
 Name=Y12
 Units=%
 Format=%.0f
 Formula=min(U12, 85)
 Provider=HAL
 ID=Stub
-[Source136]
+[Source118]
 Name=Y13
 Units=%
 Format=%.0f
 Formula=min(U13, 85)
 Provider=HAL
 ID=Stub
-[Source137]
+[Source119]
 Name=Y14
 Units=%
 Format=%.0f
 Formula=min(U14, 85)
 Provider=HAL
 ID=Stub
-[Source138]
+[Source120]
 Name=Y15
 Units=%
 Format=%.0f
 Formula=min(U15, 85)
 Provider=HAL
 ID=Stub
-[Source139]
-Name=Y16
+[Source121]
+Name=FanCPUr
 Units=%
 Format=%.0f
-Formula=min(U16, 85)
-Provider=HAL
-ID=Stub
-[Source140]
-Name=Y17
-Units=%
-Format=%.0f
-Formula=min(U17, 85)
-Provider=HAL
-ID=Stub
-[Source141]
-Name=Y18
-Units=%
-Format=%.0f
-Formula=min(U18, 85)
-Provider=HAL
-ID=Stub
-[Source142]
-Name=Y19
-Units=%
-Format=%.0f
-Formula=min(U19, 85)
-Provider=HAL
-ID=Stub
-[Source143]
+Formula=
+Provider=HwInfo
+SensorInst=1
+ReadingType=8
+ReadingName=CPU Fan
+[Source122]
 Name=GRed
 Units=
 Format=%.0f
 Formula=LoRed ? 1 : 0
 Provider=HAL
 ID=Stub
-[Source144]
+[Source123]
 Name=GMinLo
 Units=
 Format=%.2f
 Formula=swmin(FPSLo, 90)
 Provider=HAL
 ID=Stub
-[Source145]
+[Source124]
 Name=GLo
 Units=
 Format=%.2f
 Formula=0.9 * min(GMin, GMinLo)
 Provider=HAL
 ID=Stub
-[Source146]
+[Source125]
 Name=GRange
 Units=
 Format=%.2f
 Formula=max(GMax - GLo, 1)
 Provider=HAL
 ID=Stub
-[Source147]
+[Source126]
 Name=Gn
 Units=
 Format=%.2f
 Formula=validate(GFPS) ? max(min((GFPS - GLo) / GRange, 1), 0) : 0
 Provider=HAL
 ID=Stub
-[Source148]
+[Source127]
 Name=Mn
 Units=
 Format=%.2f
 Formula=(FPSLo > 0) && (FPSLo < 0.75 * FPSAvgRef) ? max(min((FPSLo - GLo) / GRange, 1), 0) : Gn
 Provider=HAL
 ID=Stub
-[Source149]
+[Source128]
 Name=FanGPU
 Units=%
 Format=%.0f
@@ -1177,9 +1020,9 @@ ID=Stub
 Name=Bar background (content width)
 VisibilitySource=FGOff
 Text=
-PositionX=406
-PositionY=1174
-ExtentX=1107
+PositionX=413
+PositionY=0
+ExtentX=1096
 ExtentY=26
 ExtentOrigin=0
 BgndColor=B4101010
@@ -1187,18 +1030,18 @@ BgndColor=B4101010
 Name=Bar background (FG on)
 VisibilitySource=FGOn
 Text=
-PositionX=363
-PositionY=1174
-ExtentX=1193
+PositionX=371
+PositionY=0
+ExtentX=1177
 ExtentY=26
 ExtentOrigin=0
 BgndColor=B4101010
 [Layer2]
 Name=FPS block (FG off)
 VisibilitySource=FGOff
-Text=<I=30,19,20,0,30,19><C=FFFFFF> <A=-3><FR><A> <C=01000000><IF PLo2>0<IF><IF PLo1>0<IF><C=FFFFFF><C=01000000><IF PHi2>0<IF><IF PHi1>0<IF><C=FFFFFF><IF LoRed><C=FF4040><ELSE><C=FFFFFF><IF><I=10,19,0,0,10,19>%FPSLo%<C=FFFFFF> <I=10,19,10,0,10,19>%FPSHi% <C=A8A8A8>|<C=FFFFFF>
-PositionX=354
-PositionY=1177
+Text=<I=30,19,20,0,30,19><C=FFFFFF><I=2,19,0,19,2,19><A=-3><FR><A> <C=01000000><IF PLo2>0<IF><IF PLo1>0<IF><C=FFFFFF><C=01000000><IF PHi2>0<IF><IF PHi1>0<IF><C=FFFFFF><IF LoRed><C=FF4040><ELSE><C=FFFFFF><IF><I=10,19,0,0,10,19>%FPSLo%<C=FFFFFF> <I=10,19,10,0,10,19>%FPSHi% <C=A8A8A8>|<C=FFFFFF>
+PositionX=359
+PositionY=3
 ExtentX=223
 ExtentY=20
 ExtentOrigin=2
@@ -1207,9 +1050,9 @@ TextColor=FFFFFF
 [Layer3]
 Name=FPS block (FG on)
 VisibilitySource=FGOn
-Text=<I=23,19,52,0,23,19><C=FFFFFF> <A=-3><FR><A> <C=A8A8A8>|<C=FFFFFF> <I=30,19,20,0,30,19><C=FFFFFF> <A=-3>%GFPS%<A> <C=01000000><IF PLo2>0<IF><IF PLo1>0<IF><C=FFFFFF><C=01000000><IF PHi2>0<IF><IF PHi1>0<IF><C=FFFFFF><IF LoRed><C=FF4040><ELSE><C=FFFFFF><IF><I=10,19,0,0,10,19>%FPSLo%<C=FFFFFF> <I=10,19,10,0,10,19>%FPSHi% <C=A8A8A8>|<C=FFFFFF>
-PositionX=368
-PositionY=1177
+Text=<I=23,19,52,0,23,19><C=FFFFFF><I=2,19,0,19,2,19><A=-3><FR><A> <C=A8A8A8>|<C=FFFFFF> <I=30,19,20,0,30,19><C=FFFFFF><I=2,19,0,19,2,19><A=-3>%GFPS%<A> <C=01000000><IF PLo2>0<IF><IF PLo1>0<IF><C=FFFFFF><C=01000000><IF PHi2>0<IF><IF PHi1>0<IF><C=FFFFFF><IF LoRed><C=FF4040><ELSE><C=FFFFFF><IF><I=10,19,0,0,10,19>%FPSLo%<C=FFFFFF> <I=10,19,10,0,10,19>%FPSHi% <C=A8A8A8>|<C=FFFFFF>
+PositionX=371
+PositionY=3
 ExtentX=223
 ExtentY=20
 ExtentOrigin=2
@@ -1219,8 +1062,8 @@ TextColor=FFFFFF
 Name=Graph background
 VisibilitySource=FGOff
 Text=
-PositionX=581
-PositionY=1179
+PositionX=586
+PositionY=5
 ExtentX=90
 ExtentY=16
 ExtentOrigin=0
@@ -1229,8 +1072,8 @@ BgndColor=FF000000
 Name=Graph 1-s minimum (red line, under the green average)
 VisibilitySource=FGOff
 Text=<C=FF4040><G=Mn,0,0,1,0,1,0>
-PositionX=581
-PositionY=1179
+PositionX=586
+PositionY=5
 ExtentX=90
 ExtentY=16
 ExtentOrigin=0
@@ -1239,8 +1082,8 @@ TextColor=FF4040
 Name=FPS graph (90 s per-second average, green)
 VisibilitySource=FGOff
 Text=<G=Gn,0,0,1,0,1,0>
-PositionX=581
-PositionY=1179
+PositionX=586
+PositionY=5
 ExtentX=90
 ExtentY=16
 ExtentOrigin=0
@@ -1249,8 +1092,8 @@ TextColor=6CD46C
 Name=Graph max label
 VisibilitySource=FGOff
 Text=%GMax%
-PositionX=674
-PositionY=1175
+PositionX=679
+PositionY=1
 ExtentX=0
 ExtentY=0
 ExtentOrigin=0
@@ -1260,8 +1103,8 @@ TextColor=6CD46C
 Name=Graph min label
 VisibilitySource=FGOff
 Text=%GMin%
-PositionX=674
-PositionY=1187
+PositionX=679
+PositionY=13
 ExtentX=0
 ExtentY=0
 ExtentOrigin=0
@@ -1270,9 +1113,9 @@ TextColor=6CD46C
 [Layer9]
 Name=Stats
 VisibilitySource=FGOff
-Text=<C=FFFFFF><C=A8A8A8>|<C=FFFFFF> <I=34,19,77,0,34,19><C=FFFFFF> <C=01000000><IF PUM2>0<IF><IF PUM1>0<IF><C=FFFFFF><A=-3>%CPUUtil%<A><S=65><C=FFFFFF>%<S><C=FFFFFF>/<I=10,19,10,0,10,19>%UMax%<S=65><C=FFFFFF>%<S><C=FFFFFF>  <S=23><C=FF4040><G=V0,3,16,0,0,130,28> <C=FF4040><G=V1> <C=FF4040><G=V2> <C=FF4040><G=V3> <C=FF4040><G=V4> <C=FF4040><G=V5> <C=FF4040><G=V6> <C=FF4040><G=V7> <C=FF4040><G=V8> <C=FF4040><G=V9> <C=FF4040><G=V10> <C=FF4040><G=V11> <C=FF4040><G=V12> <C=FF4040><G=V13> <C=FF4040><G=V14> <C=FF4040><G=V15> <C=FF4040><G=V16> <C=FF4040><G=V17> <C=FF4040><G=V18> <C=FF4040><G=V19><S><C=FFFFFF><C=FFFFFF>  <A=-3>%CPUTemp%<A><S=65><C=FFFFFF>?C<S><C=FFFFFF>  %ClkAvg%/<I=10,19,10,0,10,19>%ClkTop% <S=65><C=FFFFFF>GHz<S><C=FFFFFF> <C=A8A8A8>|<C=FFFFFF> <I=35,19,113,0,35,19><C=FFFFFF> <A=-3>%GPUUse%<A><S=65><C=FFFFFF>%<S><C=FFFFFF>  <A=-2>%GPUTemp%<A><S=65><C=FFFFFF>?C<S><C=FFFFFF>  <A=-6>%VRAMUsed%/%VRAMTotal%<A> <S=65><C=FFFFFF>GB<S><C=FFFFFF> <C=A8A8A8>|<C=FFFFFF> <I=39,19,150,0,39,19><C=FFFFFF> <A=-8>%RAMUsed%/%RAMTotal%<A> <S=65><C=FFFFFF>GB<S>
-PositionX=696
-PositionY=1177
+Text=<C=FFFFFF><C=A8A8A8>|<C=FFFFFF> <I=34,19,77,0,34,19><C=FFFFFF><I=2,19,0,19,2,19><C=01000000><IF PUM2>0<IF><IF PUM1>0<IF><C=FFFFFF><A=-3>%CPUUtil%<A><S=65><C=FFFFFF>%<S><C=FFFFFF>/<I=10,19,10,0,10,19>%UMax%<S=65><C=FFFFFF>%<S><C=FFFFFF>  <S=23><C=FF4040><G=V0,3,16,0,0,130,28> <C=FF4040><G=V1> <C=FF4040><G=V2> <C=FF4040><G=V3> <C=FF4040><G=V4> <C=FF4040><G=V5> <C=FF4040><G=V6> <C=FF4040><G=V7> <C=FF4040><G=V8> <C=FF4040><G=V9> <C=FF4040><G=V10> <C=FF4040><G=V11> <C=FF4040><G=V12> <C=FF4040><G=V13> <C=FF4040><G=V14> <C=FF4040><G=V15><S><C=FFFFFF><C=FFFFFF>  <A=-3>%CPUTemp%<A><S=65><C=FFFFFF>?C<S><C=FFFFFF>  %ClkAvg%/<I=10,19,10,0,10,19>%ClkTop% <S=65><C=FFFFFF>GHz<S><C=FFFFFF> <C=A8A8A8>|<C=FFFFFF> <I=35,19,113,0,35,19><C=FFFFFF><I=2,19,0,19,2,19><A=-3>%GPUUse%<A><S=65><C=FFFFFF>%<S><C=FFFFFF>  <A=-2>%GPUTemp%<A><S=65><C=FFFFFF>?C<S><C=FFFFFF>  <A=-6>%VRAMUsed%/%VRAMTotal%<A> <S=65><C=FFFFFF>GB<S><C=FFFFFF> <C=A8A8A8>|<C=FFFFFF> <I=39,19,150,0,39,19><C=FFFFFF><I=13,19,0,19,13,19><A=-8>%RAMUsed%/%RAMTotal%<A> <S=65><C=FFFFFF>GB<S>
+PositionX=701
+PositionY=3
 ExtentX=0
 ExtentY=0
 ExtentOrigin=0
@@ -1281,9 +1124,9 @@ TextColor=FFFFFF
 [Layer10]
 Name=Core bars yellow zone (60-85%, rest invisible)
 VisibilitySource=FGOff
-Text=<C=01000000>| <I=34,19,77,19,34,19> <C=01000000><IF PUM2>0<IF><IF PUM1>0<IF><C=01000000><A=-3>%CPUUtil%<A><S=65><C=01000000>%<S><C=01000000>/<I=10,19,10,0,10,19>%UMax%<S=65><C=01000000>%<S><C=01000000>  <S=23><C=F5C242><G=Y0,3,16,0,0,130,28> <C=F5C242><G=Y1> <C=F5C242><G=Y2> <C=F5C242><G=Y3> <C=F5C242><G=Y4> <C=F5C242><G=Y5> <C=F5C242><G=Y6> <C=F5C242><G=Y7> <C=F5C242><G=Y8> <C=F5C242><G=Y9> <C=F5C242><G=Y10> <C=F5C242><G=Y11> <C=F5C242><G=Y12> <C=F5C242><G=Y13> <C=F5C242><G=Y14> <C=F5C242><G=Y15> <C=F5C242><G=Y16> <C=F5C242><G=Y17> <C=F5C242><G=Y18> <C=F5C242><G=Y19><S><C=01000000><C=01000000>  <A=-3>%CPUTemp%<A><S=65><C=01000000>?C<S><C=01000000>  %ClkAvg%/<I=10,19,10,0,10,19>%ClkTop% <S=65><C=01000000>GHz<S><C=01000000> | <I=35,19,113,19,35,19> <A=-3>%GPUUse%<A><S=65><C=01000000>%<S><C=01000000>  <A=-2>%GPUTemp%<A><S=65><C=01000000>?C<S><C=01000000>  <A=-6>%VRAMUsed%/%VRAMTotal%<A> <S=65><C=01000000>GB<S><C=01000000> | <I=39,19,150,19,39,19> <A=-8>%RAMUsed%/%RAMTotal%<A> <S=65><C=01000000>GB<S>
-PositionX=696
-PositionY=1177
+Text=<C=01000000>| <I=34,19,77,19,34,19><I=2,19,0,19,2,19><C=01000000><IF PUM2>0<IF><IF PUM1>0<IF><C=01000000><A=-3>%CPUUtil%<A><S=65><C=01000000>%<S><C=01000000>/<I=10,19,10,0,10,19>%UMax%<S=65><C=01000000>%<S><C=01000000>  <S=23><C=F5C242><G=Y0,3,16,0,0,130,28> <C=F5C242><G=Y1> <C=F5C242><G=Y2> <C=F5C242><G=Y3> <C=F5C242><G=Y4> <C=F5C242><G=Y5> <C=F5C242><G=Y6> <C=F5C242><G=Y7> <C=F5C242><G=Y8> <C=F5C242><G=Y9> <C=F5C242><G=Y10> <C=F5C242><G=Y11> <C=F5C242><G=Y12> <C=F5C242><G=Y13> <C=F5C242><G=Y14> <C=F5C242><G=Y15><S><C=01000000><C=01000000>  <A=-3>%CPUTemp%<A><S=65><C=01000000>?C<S><C=01000000>  %ClkAvg%/<I=10,19,10,0,10,19>%ClkTop% <S=65><C=01000000>GHz<S><C=01000000> | <I=35,19,113,19,35,19><I=2,19,0,19,2,19><A=-3>%GPUUse%<A><S=65><C=01000000>%<S><C=01000000>  <A=-2>%GPUTemp%<A><S=65><C=01000000>?C<S><C=01000000>  <A=-6>%VRAMUsed%/%VRAMTotal%<A> <S=65><C=01000000>GB<S><C=01000000> | <I=39,19,150,19,39,19><I=13,19,0,19,13,19><A=-8>%RAMUsed%/%RAMTotal%<A> <S=65><C=01000000>GB<S>
+PositionX=701
+PositionY=3
 ExtentX=0
 ExtentY=0
 ExtentOrigin=0
@@ -1292,9 +1135,9 @@ TextColor=01000000
 [Layer11]
 Name=Core bars green zone (0-60%, rest invisible)
 VisibilitySource=FGOff
-Text=<C=01000000>| <I=34,19,77,19,34,19> <C=01000000><IF PUM2>0<IF><IF PUM1>0<IF><C=01000000><A=-3>%CPUUtil%<A><S=65><C=01000000>%<S><C=01000000>/<I=10,19,10,0,10,19>%UMax%<S=65><C=01000000>%<S><C=01000000>  <S=23><C=6CD46C><G=G0,3,16,0,0,130,28> <C=6CD46C><G=G1> <C=6CD46C><G=G2> <C=6CD46C><G=G3> <C=6CD46C><G=G4> <C=6CD46C><G=G5> <C=6CD46C><G=G6> <C=6CD46C><G=G7> <C=6CD46C><G=G8> <C=6CD46C><G=G9> <C=6CD46C><G=G10> <C=6CD46C><G=G11> <C=6CD46C><G=G12> <C=6CD46C><G=G13> <C=6CD46C><G=G14> <C=6CD46C><G=G15> <C=6CD46C><G=G16> <C=6CD46C><G=G17> <C=6CD46C><G=G18> <C=6CD46C><G=G19><S><C=01000000><C=01000000>  <A=-3>%CPUTemp%<A><S=65><C=01000000>?C<S><C=01000000>  %ClkAvg%/<I=10,19,10,0,10,19>%ClkTop% <S=65><C=01000000>GHz<S><C=01000000> | <I=35,19,113,19,35,19> <A=-3>%GPUUse%<A><S=65><C=01000000>%<S><C=01000000>  <A=-2>%GPUTemp%<A><S=65><C=01000000>?C<S><C=01000000>  <A=-6>%VRAMUsed%/%VRAMTotal%<A> <S=65><C=01000000>GB<S><C=01000000> | <I=39,19,150,19,39,19> <A=-8>%RAMUsed%/%RAMTotal%<A> <S=65><C=01000000>GB<S>
-PositionX=696
-PositionY=1177
+Text=<C=01000000>| <I=34,19,77,19,34,19><I=2,19,0,19,2,19><C=01000000><IF PUM2>0<IF><IF PUM1>0<IF><C=01000000><A=-3>%CPUUtil%<A><S=65><C=01000000>%<S><C=01000000>/<I=10,19,10,0,10,19>%UMax%<S=65><C=01000000>%<S><C=01000000>  <S=23><C=6CD46C><G=G0,3,16,0,0,130,28> <C=6CD46C><G=G1> <C=6CD46C><G=G2> <C=6CD46C><G=G3> <C=6CD46C><G=G4> <C=6CD46C><G=G5> <C=6CD46C><G=G6> <C=6CD46C><G=G7> <C=6CD46C><G=G8> <C=6CD46C><G=G9> <C=6CD46C><G=G10> <C=6CD46C><G=G11> <C=6CD46C><G=G12> <C=6CD46C><G=G13> <C=6CD46C><G=G14> <C=6CD46C><G=G15><S><C=01000000><C=01000000>  <A=-3>%CPUTemp%<A><S=65><C=01000000>?C<S><C=01000000>  %ClkAvg%/<I=10,19,10,0,10,19>%ClkTop% <S=65><C=01000000>GHz<S><C=01000000> | <I=35,19,113,19,35,19><I=2,19,0,19,2,19><A=-3>%GPUUse%<A><S=65><C=01000000>%<S><C=01000000>  <A=-2>%GPUTemp%<A><S=65><C=01000000>?C<S><C=01000000>  <A=-6>%VRAMUsed%/%VRAMTotal%<A> <S=65><C=01000000>GB<S><C=01000000> | <I=39,19,150,19,39,19><I=13,19,0,19,13,19><A=-8>%RAMUsed%/%RAMTotal%<A> <S=65><C=01000000>GB<S>
+PositionX=701
+PositionY=3
 ExtentX=0
 ExtentY=0
 ExtentOrigin=0
@@ -1305,8 +1148,8 @@ Name=Graph max label
 VisibilitySource=FGOff
  (bold copy)
 Text=%GMax%
-PositionX=675
-PositionY=1175
+PositionX=680
+PositionY=1
 ExtentX=0
 ExtentY=0
 ExtentOrigin=0
@@ -1317,8 +1160,8 @@ Name=Graph min label
 VisibilitySource=FGOff
  (bold copy)
 Text=%GMin%
-PositionX=675
-PositionY=1187
+PositionX=680
+PositionY=13
 ExtentX=0
 ExtentY=0
 ExtentOrigin=0
@@ -1328,8 +1171,8 @@ TextColor=6CD46C
 Name=Graph background [FG on]
 VisibilitySource=FGOn
 Text=
-PositionX=619
-PositionY=1179
+PositionX=622
+PositionY=5
 ExtentX=90
 ExtentY=16
 ExtentOrigin=0
@@ -1338,8 +1181,8 @@ BgndColor=FF000000
 Name=Graph 1-s minimum (red line, under the green average) [FG on]
 VisibilitySource=FGOn
 Text=<C=FF4040><G=Mn,0,0,1,0,1,0>
-PositionX=619
-PositionY=1179
+PositionX=622
+PositionY=5
 ExtentX=90
 ExtentY=16
 ExtentOrigin=0
@@ -1348,8 +1191,8 @@ TextColor=FF4040
 Name=FPS graph (90 s per-second average, green) [FG on]
 VisibilitySource=FGOn
 Text=<G=Gn,0,0,1,0,1,0>
-PositionX=619
-PositionY=1179
+PositionX=622
+PositionY=5
 ExtentX=90
 ExtentY=16
 ExtentOrigin=0
@@ -1358,8 +1201,8 @@ TextColor=6CD46C
 Name=Graph max label [FG on]
 VisibilitySource=FGOn
 Text=%GMax%
-PositionX=712
-PositionY=1175
+PositionX=715
+PositionY=1
 ExtentX=0
 ExtentY=0
 ExtentOrigin=0
@@ -1369,8 +1212,8 @@ TextColor=6CD46C
 Name=Graph min label [FG on]
 VisibilitySource=FGOn
 Text=%GMin%
-PositionX=712
-PositionY=1187
+PositionX=715
+PositionY=13
 ExtentX=0
 ExtentY=0
 ExtentOrigin=0
@@ -1379,9 +1222,9 @@ TextColor=6CD46C
 [Layer19]
 Name=Stats [FG on]
 VisibilitySource=FGOn
-Text=<C=FFFFFF><C=A8A8A8>|<C=FFFFFF> <I=34,19,77,0,34,19><C=FFFFFF> <C=01000000><IF PUM2>0<IF><IF PUM1>0<IF><C=FFFFFF><A=-3>%CPUUtil%<A><S=65><C=FFFFFF>%<S><C=FFFFFF>/<I=10,19,10,0,10,19>%UMax%<S=65><C=FFFFFF>%<S><C=FFFFFF>  <S=23><C=FF4040><G=V0,3,16,0,0,130,28> <C=FF4040><G=V1> <C=FF4040><G=V2> <C=FF4040><G=V3> <C=FF4040><G=V4> <C=FF4040><G=V5> <C=FF4040><G=V6> <C=FF4040><G=V7> <C=FF4040><G=V8> <C=FF4040><G=V9> <C=FF4040><G=V10> <C=FF4040><G=V11> <C=FF4040><G=V12> <C=FF4040><G=V13> <C=FF4040><G=V14> <C=FF4040><G=V15> <C=FF4040><G=V16> <C=FF4040><G=V17> <C=FF4040><G=V18> <C=FF4040><G=V19><S><C=FFFFFF><C=FFFFFF>  <A=-3>%CPUTemp%<A><S=65><C=FFFFFF>?C<S><C=FFFFFF>  %ClkAvg%/<I=10,19,10,0,10,19>%ClkTop% <S=65><C=FFFFFF>GHz<S><C=FFFFFF> <C=A8A8A8>|<C=FFFFFF> <I=35,19,113,0,35,19><C=FFFFFF> <A=-3>%GPUUse%<A><S=65><C=FFFFFF>%<S><C=FFFFFF>  <A=-2>%GPUTemp%<A><S=65><C=FFFFFF>?C<S><C=FFFFFF>  <A=-6>%VRAMUsed%/%VRAMTotal%<A> <S=65><C=FFFFFF>GB<S><C=FFFFFF> <C=A8A8A8>|<C=FFFFFF> <I=39,19,150,0,39,19><C=FFFFFF> <A=-8>%RAMUsed%/%RAMTotal%<A> <S=65><C=FFFFFF>GB<S>
-PositionX=740
-PositionY=1177
+Text=<C=FFFFFF><C=A8A8A8>|<C=FFFFFF> <I=34,19,77,0,34,19><C=FFFFFF><I=2,19,0,19,2,19><C=01000000><IF PUM2>0<IF><IF PUM1>0<IF><C=FFFFFF><A=-3>%CPUUtil%<A><S=65><C=FFFFFF>%<S><C=FFFFFF>/<I=10,19,10,0,10,19>%UMax%<S=65><C=FFFFFF>%<S><C=FFFFFF>  <S=23><C=FF4040><G=V0,3,16,0,0,130,28> <C=FF4040><G=V1> <C=FF4040><G=V2> <C=FF4040><G=V3> <C=FF4040><G=V4> <C=FF4040><G=V5> <C=FF4040><G=V6> <C=FF4040><G=V7> <C=FF4040><G=V8> <C=FF4040><G=V9> <C=FF4040><G=V10> <C=FF4040><G=V11> <C=FF4040><G=V12> <C=FF4040><G=V13> <C=FF4040><G=V14> <C=FF4040><G=V15><S><C=FFFFFF><C=FFFFFF>  <A=-3>%CPUTemp%<A><S=65><C=FFFFFF>?C<S><C=FFFFFF>  %ClkAvg%/<I=10,19,10,0,10,19>%ClkTop% <S=65><C=FFFFFF>GHz<S><C=FFFFFF> <C=A8A8A8>|<C=FFFFFF> <I=35,19,113,0,35,19><C=FFFFFF><I=2,19,0,19,2,19><A=-3>%GPUUse%<A><S=65><C=FFFFFF>%<S><C=FFFFFF>  <A=-2>%GPUTemp%<A><S=65><C=FFFFFF>?C<S><C=FFFFFF>  <A=-6>%VRAMUsed%/%VRAMTotal%<A> <S=65><C=FFFFFF>GB<S><C=FFFFFF> <C=A8A8A8>|<C=FFFFFF> <I=39,19,150,0,39,19><C=FFFFFF><I=13,19,0,19,13,19><A=-8>%RAMUsed%/%RAMTotal%<A> <S=65><C=FFFFFF>GB<S>
+PositionX=743
+PositionY=3
 ExtentX=0
 ExtentY=0
 ExtentOrigin=0
@@ -1390,9 +1233,9 @@ TextColor=FFFFFF
 [Layer20]
 Name=Core bars yellow zone (60-85%, rest invisible) [FG on]
 VisibilitySource=FGOn
-Text=<C=01000000>| <I=34,19,77,19,34,19> <C=01000000><IF PUM2>0<IF><IF PUM1>0<IF><C=01000000><A=-3>%CPUUtil%<A><S=65><C=01000000>%<S><C=01000000>/<I=10,19,10,0,10,19>%UMax%<S=65><C=01000000>%<S><C=01000000>  <S=23><C=F5C242><G=Y0,3,16,0,0,130,28> <C=F5C242><G=Y1> <C=F5C242><G=Y2> <C=F5C242><G=Y3> <C=F5C242><G=Y4> <C=F5C242><G=Y5> <C=F5C242><G=Y6> <C=F5C242><G=Y7> <C=F5C242><G=Y8> <C=F5C242><G=Y9> <C=F5C242><G=Y10> <C=F5C242><G=Y11> <C=F5C242><G=Y12> <C=F5C242><G=Y13> <C=F5C242><G=Y14> <C=F5C242><G=Y15> <C=F5C242><G=Y16> <C=F5C242><G=Y17> <C=F5C242><G=Y18> <C=F5C242><G=Y19><S><C=01000000><C=01000000>  <A=-3>%CPUTemp%<A><S=65><C=01000000>?C<S><C=01000000>  %ClkAvg%/<I=10,19,10,0,10,19>%ClkTop% <S=65><C=01000000>GHz<S><C=01000000> | <I=35,19,113,19,35,19> <A=-3>%GPUUse%<A><S=65><C=01000000>%<S><C=01000000>  <A=-2>%GPUTemp%<A><S=65><C=01000000>?C<S><C=01000000>  <A=-6>%VRAMUsed%/%VRAMTotal%<A> <S=65><C=01000000>GB<S><C=01000000> | <I=39,19,150,19,39,19> <A=-8>%RAMUsed%/%RAMTotal%<A> <S=65><C=01000000>GB<S>
-PositionX=740
-PositionY=1177
+Text=<C=01000000>| <I=34,19,77,19,34,19><I=2,19,0,19,2,19><C=01000000><IF PUM2>0<IF><IF PUM1>0<IF><C=01000000><A=-3>%CPUUtil%<A><S=65><C=01000000>%<S><C=01000000>/<I=10,19,10,0,10,19>%UMax%<S=65><C=01000000>%<S><C=01000000>  <S=23><C=F5C242><G=Y0,3,16,0,0,130,28> <C=F5C242><G=Y1> <C=F5C242><G=Y2> <C=F5C242><G=Y3> <C=F5C242><G=Y4> <C=F5C242><G=Y5> <C=F5C242><G=Y6> <C=F5C242><G=Y7> <C=F5C242><G=Y8> <C=F5C242><G=Y9> <C=F5C242><G=Y10> <C=F5C242><G=Y11> <C=F5C242><G=Y12> <C=F5C242><G=Y13> <C=F5C242><G=Y14> <C=F5C242><G=Y15><S><C=01000000><C=01000000>  <A=-3>%CPUTemp%<A><S=65><C=01000000>?C<S><C=01000000>  %ClkAvg%/<I=10,19,10,0,10,19>%ClkTop% <S=65><C=01000000>GHz<S><C=01000000> | <I=35,19,113,19,35,19><I=2,19,0,19,2,19><A=-3>%GPUUse%<A><S=65><C=01000000>%<S><C=01000000>  <A=-2>%GPUTemp%<A><S=65><C=01000000>?C<S><C=01000000>  <A=-6>%VRAMUsed%/%VRAMTotal%<A> <S=65><C=01000000>GB<S><C=01000000> | <I=39,19,150,19,39,19><I=13,19,0,19,13,19><A=-8>%RAMUsed%/%RAMTotal%<A> <S=65><C=01000000>GB<S>
+PositionX=743
+PositionY=3
 ExtentX=0
 ExtentY=0
 ExtentOrigin=0
@@ -1401,9 +1244,9 @@ TextColor=01000000
 [Layer21]
 Name=Core bars green zone (0-60%, rest invisible) [FG on]
 VisibilitySource=FGOn
-Text=<C=01000000>| <I=34,19,77,19,34,19> <C=01000000><IF PUM2>0<IF><IF PUM1>0<IF><C=01000000><A=-3>%CPUUtil%<A><S=65><C=01000000>%<S><C=01000000>/<I=10,19,10,0,10,19>%UMax%<S=65><C=01000000>%<S><C=01000000>  <S=23><C=6CD46C><G=G0,3,16,0,0,130,28> <C=6CD46C><G=G1> <C=6CD46C><G=G2> <C=6CD46C><G=G3> <C=6CD46C><G=G4> <C=6CD46C><G=G5> <C=6CD46C><G=G6> <C=6CD46C><G=G7> <C=6CD46C><G=G8> <C=6CD46C><G=G9> <C=6CD46C><G=G10> <C=6CD46C><G=G11> <C=6CD46C><G=G12> <C=6CD46C><G=G13> <C=6CD46C><G=G14> <C=6CD46C><G=G15> <C=6CD46C><G=G16> <C=6CD46C><G=G17> <C=6CD46C><G=G18> <C=6CD46C><G=G19><S><C=01000000><C=01000000>  <A=-3>%CPUTemp%<A><S=65><C=01000000>?C<S><C=01000000>  %ClkAvg%/<I=10,19,10,0,10,19>%ClkTop% <S=65><C=01000000>GHz<S><C=01000000> | <I=35,19,113,19,35,19> <A=-3>%GPUUse%<A><S=65><C=01000000>%<S><C=01000000>  <A=-2>%GPUTemp%<A><S=65><C=01000000>?C<S><C=01000000>  <A=-6>%VRAMUsed%/%VRAMTotal%<A> <S=65><C=01000000>GB<S><C=01000000> | <I=39,19,150,19,39,19> <A=-8>%RAMUsed%/%RAMTotal%<A> <S=65><C=01000000>GB<S>
-PositionX=740
-PositionY=1177
+Text=<C=01000000>| <I=34,19,77,19,34,19><I=2,19,0,19,2,19><C=01000000><IF PUM2>0<IF><IF PUM1>0<IF><C=01000000><A=-3>%CPUUtil%<A><S=65><C=01000000>%<S><C=01000000>/<I=10,19,10,0,10,19>%UMax%<S=65><C=01000000>%<S><C=01000000>  <S=23><C=6CD46C><G=G0,3,16,0,0,130,28> <C=6CD46C><G=G1> <C=6CD46C><G=G2> <C=6CD46C><G=G3> <C=6CD46C><G=G4> <C=6CD46C><G=G5> <C=6CD46C><G=G6> <C=6CD46C><G=G7> <C=6CD46C><G=G8> <C=6CD46C><G=G9> <C=6CD46C><G=G10> <C=6CD46C><G=G11> <C=6CD46C><G=G12> <C=6CD46C><G=G13> <C=6CD46C><G=G14> <C=6CD46C><G=G15><S><C=01000000><C=01000000>  <A=-3>%CPUTemp%<A><S=65><C=01000000>?C<S><C=01000000>  %ClkAvg%/<I=10,19,10,0,10,19>%ClkTop% <S=65><C=01000000>GHz<S><C=01000000> | <I=35,19,113,19,35,19><I=2,19,0,19,2,19><A=-3>%GPUUse%<A><S=65><C=01000000>%<S><C=01000000>  <A=-2>%GPUTemp%<A><S=65><C=01000000>?C<S><C=01000000>  <A=-6>%VRAMUsed%/%VRAMTotal%<A> <S=65><C=01000000>GB<S><C=01000000> | <I=39,19,150,19,39,19><I=13,19,0,19,13,19><A=-8>%RAMUsed%/%RAMTotal%<A> <S=65><C=01000000>GB<S>
+PositionX=743
+PositionY=3
 ExtentX=0
 ExtentY=0
 ExtentOrigin=0
@@ -1414,8 +1257,8 @@ Name=Graph max label [FG on]
 VisibilitySource=FGOn
  (bold copy)
 Text=%GMax%
-PositionX=713
-PositionY=1175
+PositionX=716
+PositionY=1
 ExtentX=0
 ExtentY=0
 ExtentOrigin=0
@@ -1426,8 +1269,8 @@ Name=Graph min label [FG on]
 VisibilitySource=FGOn
  (bold copy)
 Text=%GMin%
-PositionX=713
-PositionY=1187
+PositionX=716
+PositionY=13
 ExtentX=0
 ExtentY=0
 ExtentOrigin=0
