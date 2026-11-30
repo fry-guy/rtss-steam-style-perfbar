@@ -1,4 +1,4 @@
-# RTSS Steam-Style Perf Bar (v22)
+# RTSS Steam-Style Perf Bar (v23)
 
 A clone of **Steam's in-game performance overlay** for **RivaTuner Statistics Server (RTSS)**, built with RTSS's OverlayEditor plugin. One slim, centred strip shows FPS with 1-second min/max, frame-generation status with base FPS, a 90-second FPS graph with a red dip line, CPU load with colour-zoned per-core bars, temperatures, clocks, GPU load/temp/VRAM, RAM and, in the Full edition, fans and UPS.
 
@@ -22,7 +22,7 @@ Every layout comes as **Top** (flush with the top edge, the default) and **Botto
 | `Full/` | `SteamStyle-PerfBar-Full-Top-1080p.ovl`, `...-Full-Bottom-1080p.ovl` | Complete bar for 1920x1080 (16-thread CPU; FAN = CPU fan, a `~` exhaust estimate from a HWiNFO custom sensor, GPU fan) |
 | `Lite/` | `SteamStyle-PerfBar-Lite-Top-1200p.ovl`, `...-Lite-Bottom-1200p.ovl` | Same look without FAN and UPS, centred in both FPS-only and FG states |
 | `Lite/` | `SteamStyle-PerfBar-Lite-Top-1080p.ovl`, `...-Lite-Bottom-1080p.ovl` | As above for 1920x1080 |
-| `Full/`, `Lite/` | `perfbar_atlas.png` | Image atlas: ↑/↓ arrows and the coloured section labels (FPS, FG, CPU, GPU, RAM, FAN, PSU, UPS) in Motiva Sans ExtraBold |
+| `Full/`, `Lite/` | `perfbar_atlas.png` | Image atlas: ↑/↓ arrows and the coloured section labels (FPS, FG, CPU, GPU, RAM, FAN, PSU, UPS) in Motiva Sans ExtraBold, plus the red indicator dot |
 | | `preview.png`, `preview-full.png`, `preview-fg.png`, `preview-lite.png` | Screenshots (v19) |
 | `old/` | | Earlier versions (v1, v14–v18) |
 
@@ -106,6 +106,20 @@ Most PSUs have no telemetry and a UPS reports only its total load, so the Full l
 
 The constants were calibrated against the UPS's own power reading with idle, CPU-only, GPU-only and combined load steps. On the 1200p system the model stayed within about 3 % of the measured wall power. To adapt it to your PC, edit REST, the rating and the efficiency coefficients in the `PCdc`, `PSUEff` and `PSULoad` data sources.
 
+### Red indicator dots (v23)
+
+Small red dots appear just above and right of a value to flag a limit. They are separate overlay layers, so the numbers keep their colour and the bar keeps its width. Each dot needs its condition for about 1 s to appear and clears about 2 s after it ends.
+
+| Dot on | Meaning | Source |
+|---|---|---|
+| CPU temp | CPU is throttling | HWiNFO CPU *Package/Ring Thermal Throttling*, *IA: PROCHOT*, or a power-limit flag (*Package/Ring Power Limit Exceeded*, *IA: Package-Level RAPL/PBM PL1* / *PL2,PL3*) while package power is ≥ 95 % of PL1 (so a static PL cap, e.g. from ThrottleStop, counts when it's actually hit) |
+| GPU temp | GPU is throttling | HWiNFO GPU *Performance Limit – Power* / *– Thermal* (idle and utilisation limit reasons are ignored) |
+| VRAM | VRAM nearly full | VRAM used ≥ 95 % of total |
+| GPU % | GPU-limited | GPU load ≥ 95 % (2-second average) |
+| CPU % | CPU-limited | GPU load < 85 % and busiest thread ≥ 90 % |
+
+At most one limiter dot (GPU % or CPU %) shows at a time. Both are hidden when no 3D app is running or when FPS sits steadily (±3 %) on a common cap (30, 40, 45, 48, 50, 60, 72, 75, 90, 100, 120, 144, 165, 170, 175, 180, 200, 240). The dot is the 6×19 cell at x = 298 in `perfbar_atlas.png`; thresholds are in the `GpuLimRaw`, `CpuLimRaw`, `VramHiRaw`, `CpuThrRaw` and `FpsCapped` data sources. HWiNFO instance numbers for the CPU and GPU sensors may differ on your PC.
+
 ### Red ↓ rule
 
 The ↓ minimum turns **red** when it is below **half the average** (Steam's rule). With FG on, it uses base FPS.
@@ -137,6 +151,7 @@ MSI Afterburner, if installed, has its own OSD hotkeys that can also hide the OS
 
 ## Changelog
 
+- **v23**: Small red indicator dots: CPU/GPU throttling (on the temps), VRAM ≥ 95 % (on VRAM), and GPU- or CPU-limited (on GPU % / CPU %, one at a time, hidden when FPS is capped or no 3D app runs). No colour changes, same bar width.
 - **v22**: PSU watts/load always come from the calibrated CPU + GPU + REST model on both layouts (the UPS reading minus the monitor is only a fallback when sensors are missing); monitor re-measured at 15.6 W ± 2.2 W over 10 on/off cycles.
 - **v21**: Power section relabelled `PSU <W>/<%>  UPS <%>/<min>`; single spaces between fields so the bar is no longer than v20.
 - **v20**: The UPS section's W/% now show the PC's own estimated wall power and PSU load % (calibrated against the UPS meter); battery/runtime unchanged; same width as v19.
