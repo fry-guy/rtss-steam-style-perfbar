@@ -1,4 +1,4 @@
-# RTSS Steam-Style Perf Bar (v26)
+# RTSS Steam-Style Perf Bar (v27)
 
 A clone of **Steam's in-game performance overlay** for **RivaTuner Statistics Server (RTSS)**, built with RTSS's OverlayEditor plugin. One slim, centred strip shows FPS with 1-second min/max, frame-generation status with base FPS, a 90-second FPS graph with a red dip line, CPU load with colour-zoned per-core bars, temperatures, clocks, GPU load/temp/VRAM, RAM and, in the Full edition, fans and UPS.
 
@@ -153,6 +153,7 @@ MSI Afterburner, if installed, has its own OSD hotkeys that can also hide the OS
 
 ## Changelog
 
+- **v27**: FPS graph styled like Steam's: newest sample at the right edge, no black box behind the graph, thin brighter green line (#2BD04A, also the max/min labels), and red filled columns under the line only where FPS dips (1-s minimum below 75 % of the average).
 - **v26**: FPS graph framed like Steam's: the dynamic range now runs exactly from the 90-s minimum to the 90-s maximum (no 10 % padding below the minimum), with a minimum span of 5 FPS or 10 % of the maximum so a steady frame rate doesn't jitter.
 - **v25**: Editions renamed by detail level: **Full** (with UPS), **Medium** (UPS removed, ends with `PSU W/%`), **Light** (formerly Lite). Uniform label-to-number gaps everywhere; bars re-centred and no longer than before. Stricter GPU throttle dot (Thermal flag, Power flag held 2 s at ≥95 % TDP, or ≥83 °C). Dots sit above their unit so they can't overlap neighbouring values. README: note to replace an older `perfbar_atlas.png` (missing PSU label otherwise).
 - **v23**: Small red indicator dots: CPU/GPU throttling (on the temps), VRAM ≥ 95 % (on VRAM), and GPU- or CPU-limited (on GPU % / CPU %, one at a time, hidden when FPS is capped or no 3D app runs). No colour changes, same bar width.

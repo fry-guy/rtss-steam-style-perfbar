@@ -1006,7 +1006,7 @@ ID=Stub
 Name=Mn
 Units=
 Format=%.2f
-Formula=(FPSLo > 0) && (FPSLo < 0.75 * FPSAvgRef) ? max(min((FPSLo - GLo) / GRange, 1), 0) : Gn
+Formula=((FPSLo > 0) && (FPSLo < 0.75 * FPSAvgRef)) ? Gn : 0
 Provider=HAL
 ID=Stub
 [Source128]
@@ -1397,11 +1397,11 @@ PositionY=1059
 ExtentX=90
 ExtentY=16
 ExtentOrigin=0
-BgndColor=FF000000
+BgndColor=00000000
 [Layer5]
 Name=Graph 1-s minimum (red line, under the green average)
 VisibilitySource=FGOff
-Text=<C=FF4040><G=Mn,0,0,1,0,1,0>
+Text=<C=FF4040><G=Mn,0,0,1,0,1,65>
 PositionX=394
 PositionY=1059
 ExtentX=90
@@ -1411,13 +1411,13 @@ TextColor=FF4040
 [Layer6]
 Name=FPS graph (90 s per-second average, green)
 VisibilitySource=FGOff
-Text=<G=Gn,0,0,1,0,1,0>
+Text=<G=Gn,0,0,1,0,1,64>
 PositionX=394
 PositionY=1059
 ExtentX=90
 ExtentY=16
 ExtentOrigin=0
-TextColor=6CD46C
+TextColor=2BD04A
 [Layer7]
 Name=Graph max label
 VisibilitySource=FGOff
@@ -1428,7 +1428,7 @@ ExtentX=0
 ExtentY=0
 ExtentOrigin=0
 Size=65
-TextColor=6CD46C
+TextColor=2BD04A
 [Layer8]
 Name=Graph min label
 VisibilitySource=FGOff
@@ -1439,7 +1439,7 @@ ExtentX=0
 ExtentY=0
 ExtentOrigin=0
 Size=65
-TextColor=6CD46C
+TextColor=2BD04A
 [Layer9]
 Name=Stats
 VisibilitySource=FGOff
@@ -1484,7 +1484,7 @@ ExtentX=0
 ExtentY=0
 ExtentOrigin=0
 Size=65
-TextColor=6CD46C
+TextColor=2BD04A
 [Layer13]
 Name=Graph min label
 VisibilitySource=FGOff
@@ -1496,7 +1496,7 @@ ExtentX=0
 ExtentY=0
 ExtentOrigin=0
 Size=65
-TextColor=6CD46C
+TextColor=2BD04A
 [Layer14]
 Name=Graph background [FG on]
 VisibilitySource=FGOn
@@ -1506,11 +1506,11 @@ PositionY=1059
 ExtentX=90
 ExtentY=16
 ExtentOrigin=0
-BgndColor=FF000000
+BgndColor=00000000
 [Layer15]
 Name=Graph 1-s minimum (red line, under the green average) [FG on]
 VisibilitySource=FGOn
-Text=<C=FF4040><G=Mn,0,0,1,0,1,0>
+Text=<C=FF4040><G=Mn,0,0,1,0,1,65>
 PositionX=432
 PositionY=1059
 ExtentX=90
@@ -1520,13 +1520,13 @@ TextColor=FF4040
 [Layer16]
 Name=FPS graph (90 s per-second average, green) [FG on]
 VisibilitySource=FGOn
-Text=<G=Gn,0,0,1,0,1,0>
+Text=<G=Gn,0,0,1,0,1,64>
 PositionX=432
 PositionY=1059
 ExtentX=90
 ExtentY=16
 ExtentOrigin=0
-TextColor=6CD46C
+TextColor=2BD04A
 [Layer17]
 Name=Graph max label [FG on]
 VisibilitySource=FGOn
@@ -1537,7 +1537,7 @@ ExtentX=0
 ExtentY=0
 ExtentOrigin=0
 Size=65
-TextColor=6CD46C
+TextColor=2BD04A
 [Layer18]
 Name=Graph min label [FG on]
 VisibilitySource=FGOn
@@ -1548,7 +1548,7 @@ ExtentX=0
 ExtentY=0
 ExtentOrigin=0
 Size=65
-TextColor=6CD46C
+TextColor=2BD04A
 [Layer19]
 Name=Stats [FG on]
 VisibilitySource=FGOn
@@ -1593,7 +1593,7 @@ ExtentX=0
 ExtentY=0
 ExtentOrigin=0
 Size=65
-TextColor=6CD46C
+TextColor=2BD04A
 [Layer23]
 Name=Graph min label [FG on]
 VisibilitySource=FGOn
@@ -1605,7 +1605,7 @@ ExtentX=0
 ExtentY=0
 ExtentOrigin=0
 Size=65
-TextColor=6CD46C
+TextColor=2BD04A
 [Layer24]
 Name=Dot DotCpuLim Off
 VisibilitySource=DotCpuLimOff
