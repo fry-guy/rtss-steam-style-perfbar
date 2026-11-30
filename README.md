@@ -1,4 +1,4 @@
-# RTSS Steam-Style Perf Bar (v21)
+# RTSS Steam-Style Perf Bar (v22)
 
 A clone of **Steam's in-game performance overlay** for **RivaTuner Statistics Server (RTSS)**, built with RTSS's OverlayEditor plugin. One slim, centred strip shows FPS with 1-second min/max, frame-generation status with base FPS, a 90-second FPS graph with a red dip line, CPU load with colour-zoned per-core bars, temperatures, clocks, GPU load/temp/VRAM, RAM and, in the Full edition, fans and UPS.
 
@@ -137,6 +137,7 @@ MSI Afterburner, if installed, has its own OSD hotkeys that can also hide the OS
 
 ## Changelog
 
+- **v22**: PSU watts/load always come from the calibrated CPU + GPU + REST model on both layouts (the UPS reading minus the monitor is only a fallback when sensors are missing); monitor re-measured at 15.6 W ± 2.2 W over 10 on/off cycles.
 - **v21**: Power section relabelled `PSU <W>/<%>  UPS <%>/<min>`; single spaces between fields so the bar is no longer than v20.
 - **v20**: The UPS section's W/% now show the PC's own estimated wall power and PSU load % (calibrated against the UPS meter); battery/runtime unchanged; same width as v19.
 - **v19**: FG state: clear gaps on both sides of the graph and its labels, FG strip re-centred; fixed the red min line sitting 13 px behind the green graph.
