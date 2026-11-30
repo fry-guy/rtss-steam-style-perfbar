@@ -985,14 +985,14 @@ ID=Stub
 Name=GLo
 Units=
 Format=%.2f
-Formula=0.9 * min(GMin, GMinLo)
+Formula=min(GMin, GMinLo)
 Provider=HAL
 ID=Stub
 [Source125]
 Name=GRange
 Units=
 Format=%.2f
-Formula=max(GMax - GLo, 1)
+Formula=max(GMax - GLo, max(5, 0.1 * GMax))
 Provider=HAL
 ID=Stub
 [Source126]
