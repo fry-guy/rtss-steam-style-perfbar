@@ -1,4 +1,4 @@
-# RTSS Steam-Style Perf Bar (v20)
+# RTSS Steam-Style Perf Bar (v21)
 
 A clone of **Steam's in-game performance overlay** for **RivaTuner Statistics Server (RTSS)**, built with RTSS's OverlayEditor plugin. One slim, centred strip shows FPS with 1-second min/max, frame-generation status with base FPS, a 90-second FPS graph with a red dip line, CPU load with colour-zoned per-core bars, temperatures, clocks, GPU load/temp/VRAM, RAM and, in the Full edition, fans and UPS.
 
@@ -22,7 +22,7 @@ Every layout comes as **Top** (flush with the top edge, the default) and **Botto
 | `Full/` | `SteamStyle-PerfBar-Full-Top-1080p.ovl`, `...-Full-Bottom-1080p.ovl` | Complete bar for 1920x1080 (16-thread CPU; FAN = CPU fan, a `~` exhaust estimate from a HWiNFO custom sensor, GPU fan) |
 | `Lite/` | `SteamStyle-PerfBar-Lite-Top-1200p.ovl`, `...-Lite-Bottom-1200p.ovl` | Same look without FAN and UPS, centred in both FPS-only and FG states |
 | `Lite/` | `SteamStyle-PerfBar-Lite-Top-1080p.ovl`, `...-Lite-Bottom-1080p.ovl` | As above for 1920x1080 |
-| `Full/`, `Lite/` | `perfbar_atlas.png` | Image atlas: ↑/↓ arrows and the coloured section labels (FPS, FG, CPU, GPU, RAM, FAN, UPS) in Motiva Sans ExtraBold |
+| `Full/`, `Lite/` | `perfbar_atlas.png` | Image atlas: ↑/↓ arrows and the coloured section labels (FPS, FG, CPU, GPU, RAM, FAN, PSU, UPS) in Motiva Sans ExtraBold |
 | | `preview.png`, `preview-full.png`, `preview-fg.png`, `preview-lite.png` | Screenshots (v19) |
 | `old/` | | Earlier versions (v1, v14–v18) |
 
@@ -75,7 +75,7 @@ Turn **On-Screen Display shadow off** in RTSS (Global and per-game profiles): th
 | **GPU** | Load, temperature, VRAM used/total |
 | **RAM** | Used/total |
 | **FAN** *(Full)* | CPU, exhaust ↑ / intake ↓, GPU (the higher of the two GPU fans) |
-| **UPS** *(Full)* | The PC's own estimated wall power (W) / PSU load (%), then the UPS battery % / runtime |
+| **PSU / UPS** *(Full)* | `PSU <W>/<%>`: the PC's own estimated wall power and PSU load (DC output ÷ rated watts); `UPS <%>/<min>`: UPS battery charge and runtime |
 
 Values are white and only the labels are coloured. Numbers sit in fixed-width slots so the bar doesn't jitter.
 
@@ -91,7 +91,7 @@ The dark translucent strip covers only the bar content plus about 7 px each side
 
 Like Steam's, the graph has two lines on one scale: **green** is the per-second average FPS, and **red** (drawn underneath) is the 1-second minimum. Red only shows where the minimum falls below 75 % of the average, so smooth play stays green and dips show red. With FG on, both lines use base FPS. RTSS can't share autoscaling between two graphs, so the layout normalises both against a 90-second sliding min/max on a fixed 0–1 scale.
 
-### UPS section: the PC's own power (Full)
+### PSU section: the PC's own power (Full)
 
 Most PSUs have no telemetry and a UPS reports only its total load, so the Full layouts estimate the PC's own draw:
 
@@ -137,6 +137,7 @@ MSI Afterburner, if installed, has its own OSD hotkeys that can also hide the OS
 
 ## Changelog
 
+- **v21**: Power section relabelled `PSU <W>/<%>  UPS <%>/<min>`; single spaces between fields so the bar is no longer than v20.
 - **v20**: The UPS section's W/% now show the PC's own estimated wall power and PSU load % (calibrated against the UPS meter); battery/runtime unchanged; same width as v19.
 - **v19**: FG state: clear gaps on both sides of the graph and its labels, FG strip re-centred; fixed the red min line sitting 13 px behind the green graph.
 - **v18**: FAN shows one GPU value (the higher of the two GPU fans).
