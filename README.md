@@ -1,4 +1,4 @@
-# RTSS Steam-Style Perf Bar (v19)
+# RTSS Steam-Style Perf Bar (v20)
 
 A clone of **Steam's in-game performance overlay** for **RivaTuner Statistics Server (RTSS)**, built with RTSS's OverlayEditor plugin. One slim, centred strip shows FPS with 1-second min/max, frame-generation status with base FPS, a 90-second FPS graph with a red dip line, CPU load with colour-zoned per-core bars, temperatures, clocks, GPU load/temp/VRAM, RAM and, in the Full edition, fans and UPS.
 
@@ -75,7 +75,7 @@ Turn **On-Screen Display shadow off** in RTSS (Global and per-game profiles): th
 | **GPU** | Load, temperature, VRAM used/total |
 | **RAM** | Used/total |
 | **FAN** *(Full)* | CPU, exhaust ↑ / intake ↓, GPU (the higher of the two GPU fans) |
-| **UPS** *(Full)* | Output W / load %, battery % / runtime |
+| **UPS** *(Full)* | The PC's own estimated wall power (W) / PSU load (%), then the UPS battery % / runtime |
 
 Values are white and only the labels are coloured. Numbers sit in fixed-width slots so the bar doesn't jitter.
 
@@ -90,6 +90,21 @@ The dark translucent strip covers only the bar content plus about 7 px each side
 ### Graph: green average + red minimum
 
 Like Steam's, the graph has two lines on one scale: **green** is the per-second average FPS, and **red** (drawn underneath) is the 1-second minimum. Red only shows where the minimum falls below 75 % of the average, so smooth play stays green and dips show red. With FG on, both lines use base FPS. RTSS can't share autoscaling between two graphs, so the layout normalises both against a 90-second sliding min/max on a fixed 0–1 scale.
+
+### UPS section: the PC's own power (Full)
+
+Most PSUs have no telemetry and a UPS reports only its total load, so the Full layouts estimate the PC's own draw:
+
+- **DC power** = CPU package power + GPU board power (both from HWiNFO) + **REST**, a constant for board, RAM, SSDs, fans and USB.
+- **Wall power** = DC ÷ PSU efficiency, using `eff = A − B / DC − D × DC` fitted to the PSU's published 115 V efficiency measurements.
+- **PSU load %** = DC ÷ the PSU's rated watts.
+
+| Layout | PSU | REST | Efficiency fit |
+|---|---|---|---|
+| 1200p Full | 850 W SFX, 80 Plus / Cybenetics Platinum | 29 W | A 0.955, B 4.2, D 0.0000661 (75 % at 20 W, 90 % at 80 W, 93 % around 300 W, 89 % at 850 W) |
+| 1080p Full | 500 W, 80 Plus Platinum | 20 W | the same curve scaled to 500 W: A 0.955, B 2.47, D 0.0001124 |
+
+The constants were calibrated against the UPS's own power reading with idle, CPU-only, GPU-only and combined load steps. On the 1200p system the model stayed within about 3 % of the measured wall power. To adapt it to your PC, edit REST, the rating and the efficiency coefficients in the `PCdc`, `PSUEff` and `PSULoad` data sources.
 
 ### Red ↓ rule
 
@@ -122,6 +137,7 @@ MSI Afterburner, if installed, has its own OSD hotkeys that can also hide the OS
 
 ## Changelog
 
+- **v20**: The UPS section's W/% now show the PC's own estimated wall power and PSU load % (calibrated against the UPS meter); battery/runtime unchanged; same width as v19.
 - **v19**: FG state: clear gaps on both sides of the graph and its labels, FG strip re-centred; fixed the red min line sitting 13 px behind the green graph.
 - **v18**: FAN shows one GPU value (the higher of the two GPU fans).
 - **v17**: Dynamic strip and re-centring when FG appears; Steam-style graph (green average + red 1-s minimum); FG avg/min in base FPS.
