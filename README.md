@@ -24,7 +24,7 @@ Three detail levels, each as **Top** (flush with the top edge, the default) and 
 | each folder | `perfbar_atlas.png` | Image atlas: arrows, the coloured section labels (FPS, FG, CPU, GPU, RAM, FAN, PSU, UPS) in Motiva Sans ExtraBold, the red indicator dot |
 | | `preview*.png` | Screenshots (v19) |
 
-1200p layouts are set up for a 20-thread CPU; 1080p layouts for a 16-thread CPU with FAN = CPU fan, a modelled exhaust fan (from a HWiNFO custom sensor) and GPU fan. The layouts reference the atlas by file name only (`EmbeddedImage=perfbar_atlas.png`), so keep the PNG next to the `.ovl`. **When updating, overwrite any older `perfbar_atlas.png` in the Overlays folder**: an atlas from v20 or earlier has no PSU label or red indicator dot, so those labels silently disappear (the v25 atlas is 304x38 px).
+1080p layouts are the 1200p layouts (20-thread CPU, FAN = CPU / exhaust / intake / GPU) positioned for a 1080-pixel-high screen. The layouts reference the atlas by file name only (`EmbeddedImage=perfbar_atlas.png`), so keep the PNG next to the `.ovl`. **When updating, overwrite any older `perfbar_atlas.png` in the Overlays folder**: an atlas from v20 or earlier has no PSU label or red indicator dot, so those labels silently disappear (the v25 atlas is 304x38 px).
 
 ## Requirements
 
@@ -39,7 +39,6 @@ Three detail levels, each as **Top** (flush with the top edge, the default) and 
 
 OverlayEditor binds each HWiNFO value by **original** reading name (e.g. `Total CPU Utility`, `P-core 0 Utility`, `CPU Package`, `GPU Core Load`, `GPU Memory Allocated`, `Physical Memory Used`, `GPU Fan1`, `GPU Fan2`, `Charge Level`, `Estimated Runtime`). HWiNFO exports the original label next to any custom label you set, and OverlayEditor matches the original. So renaming a reading in HWiNFO doesn't help: bind to the name HWiNFO shows after resetting labels. If a value shows N/A, open **Layouts > Edit > Data sources** and point it at the matching reading in your own sensor list. Per-core bars use one source per logical thread (`U0`…); add or remove sources and bars to match your CPU.
 
-The 1080p Full edition shows a fan without a real sensor as an **estimate** from a HWiNFO **custom sensor** whose name starts with `~` (`~Exhaust Fan Duty`); the bar prints it with a `~` prefix. Create your own with HWiNFO's custom-sensor feature, point the source at a real fan reading, or use Medium or Light.
 
 ## Fonts
 
@@ -99,8 +98,7 @@ Most PSUs have no telemetry and a UPS reports only its total load, so the Full l
 
 | Layout | PSU | REST | Efficiency fit |
 |---|---|---|---|
-| 1200p Full | 850 W SFX, 80 Plus / Cybenetics Platinum | 29 W | A 0.955, B 4.2, D 0.0000661 (75 % at 20 W, 90 % at 80 W, 93 % around 300 W, 89 % at 850 W) |
-| 1080p Full | 500 W, 80 Plus Platinum | 20 W | the same curve scaled to 500 W: A 0.955, B 2.47, D 0.0001124 |
+| Full / Medium (both resolutions) | 850 W SFX, 80 Plus / Cybenetics Platinum | 29 W | A 0.955, B 4.2, D 0.0000661 (75 % at 20 W, 90 % at 80 W, 93 % around 300 W, 89 % at 850 W) |
 
 The constants were calibrated against the UPS's own power reading with idle, CPU-only, GPU-only and combined load steps. On the 1200p system the model stayed within about 3 % of the measured wall power. To adapt it to your PC, edit REST, the rating and the efficiency coefficients in the `PCdc`, `PSUEff` and `PSULoad` data sources.
 
@@ -153,6 +151,7 @@ MSI Afterburner, if installed, has its own OSD hotkeys that can also hide the OS
 
 ## Changelog
 
+- **v30** (packaging): the 1080p layouts are now the generic 1200p layouts re-positioned for 1080p (no custom fan sensors or separate 500 W PSU model; edit the PSU constants for your own PC as described above).
 - **v30**: Red 1-second minimum line back under the green average (same line series as v26); transparent background and #2BD04A green kept.
 - **v29**: Graph back to the proven v26 line graph (RTSS default direction, newest at the right) with only two changes: no black box behind it and Steam's brighter green (#2BD04A). The red dip series and the mirrored/filled/bar experiments of v27-v28 are removed (v28 rendered a solid red block in game).
 - **v28**: No box at all behind the FPS graph; dips are small red bar notches at the bottom of the graph (no fill, no overlap with the green line, so the line keeps Steam's saturated #2BD04A).
