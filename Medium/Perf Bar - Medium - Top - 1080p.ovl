@@ -1400,7 +1400,7 @@ ExtentOrigin=0
 [Layer5]
 Name=Graph 1-s minimum (red line, under the green average)
 VisibilitySource=FGOff
-Text=
+Text=<C=FF4040><G=Mn,0,0,1,0,1,0>
 PositionX=459
 PositionY=5
 ExtentX=90
@@ -1508,7 +1508,7 @@ ExtentOrigin=0
 [Layer15]
 Name=Graph 1-s minimum (red line, under the green average) [FG on]
 VisibilitySource=FGOn
-Text=
+Text=<C=FF4040><G=Mn,0,0,1,0,1,0>
 PositionX=496
 PositionY=5
 ExtentX=90
