@@ -1,4 +1,4 @@
-# RTSS Steam-Style Perf Bar (v30)
+# RTSS Steam-Style Perf Bar (v31)
 
 A clone of **Steam's in-game performance overlay** for **RivaTuner Statistics Server (RTSS)**, built with RTSS's OverlayEditor plugin. One slim, centred strip shows FPS with 1-second min/max, frame-generation status with base FPS, a 90-second FPS graph with a red dip line, CPU load with colour-zoned per-core bars, temperatures, clocks, GPU load/temp/VRAM, RAM and, in the Full edition, fans and UPS.
 
@@ -18,7 +18,7 @@ Repo: https://github.com/fry-guy/rtss-steam-style-perfbar
 
 ![Light, top](preview-light-top.png)
 
-*Previews: v30, rendered from the `.ovl` files with sample values (approximate, not RTSS screenshots). Bottom versions: `preview-*-bottom.png`.*
+*Previews: v31, rendered from the `.ovl` files with sample values (approximate, not RTSS screenshots). Bottom versions: `preview-*-bottom.png`.*
 
 ## Editions and files
 
@@ -30,7 +30,7 @@ Three detail levels, each as **Top** (flush with the top edge, the default) and 
 | `Medium/` | `Perf Bar - Medium - Top - 1200p.ovl`, ... | As Full without the UPS section (ends with `PSU W/%`) |
 | `Light/` | `Perf Bar - Light - Top - 1200p.ovl`, ... | FPS/FG, graph, CPU, GPU, RAM only (no FAN or power), centred in both FPS-only and FG states |
 | each folder | `perfbar_atlas.png` | Image atlas: arrows, the coloured section labels (FPS, FG, CPU, GPU, RAM, FAN, PSU, UPS) in Motiva Sans ExtraBold, the red indicator dot |
-| | `preview-*.png` | Previews of each edition, Top and Bottom (v30) |
+| | `preview-*.png` | Previews of each edition, Top and Bottom (v31) |
 
 1080p layouts are the 1200p layouts (20-thread CPU, FAN = CPU / exhaust / intake / GPU) positioned for a 1080-pixel-high screen. The layouts reference the atlas by file name only (`EmbeddedImage=perfbar_atlas.png`), so keep the PNG next to the `.ovl`. **When updating, overwrite any older `perfbar_atlas.png` in the Overlays folder**: an atlas from v20 or earlier has no PSU label or red indicator dot, so those labels silently disappear (the v25 atlas is 304x38 px).
 
@@ -112,7 +112,7 @@ The constants were calibrated against the UPS's own power reading with idle, CPU
 
 ### Uniform label spacing (v25)
 
-Every section label has the same gap before its first number. The gap is a transparent atlas spacer (`<I=w,19,0,19,w,19>`) instead of a space: 2 px where the number slot usually has an empty leading digit (FPS, FG, CPU, GPU), 13 px where it's usually full (RAM, FAN, PSU, UPS).
+Every section label has the same gap before its first number. The gap is a transparent atlas spacer (`<I=w,19,0,19,w,19>`) instead of a space: 2 px where the number slot usually has an empty leading digit (CPU, GPU); FPS/FG numbers are left-aligned after 13 px, 13 px where it's usually full (RAM, FAN, PSU, UPS).
 
 ### Red indicator dots (v23, updated v25)
 
@@ -159,6 +159,7 @@ MSI Afterburner, if installed, has its own OSD hotkeys that can also hide the OS
 
 ## Changelog
 
+- **v31**: FPS, FG and base-FPS numbers are left-aligned after the same 13 px gap as RAM/FAN/PSU/UPS, so the label gap no longer shrinks at 3-digit frame rates (bar 11 px wider, 22 px with FG); ↑/↓ arrows raised 1 px to sit level with the digits.
 - **v30** (packaging): the 1080p layouts are now the generic 1200p layouts re-positioned for 1080p (no custom fan sensors or separate 500 W PSU model; edit the PSU constants for your own PC as described above).
 - **v30**: Red 1-second minimum line back under the green average (same line series as v26); transparent background and #2BD04A green kept.
 - **v29**: Graph back to the proven v26 line graph (RTSS default direction, newest at the right) with only two changes: no black box behind it and Steam's brighter green (#2BD04A). The red dip series and the mirrored/filled/bar experiments of v27-v28 are removed (v28 rendered a solid red block in game).
