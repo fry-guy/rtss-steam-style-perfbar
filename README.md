@@ -1,4 +1,4 @@
-# RTSS Steam-Style Perf Bar (v28)
+# RTSS Steam-Style Perf Bar (v29)
 
 A clone of **Steam's in-game performance overlay** for **RivaTuner Statistics Server (RTSS)**, built with RTSS's OverlayEditor plugin. One slim, centred strip shows FPS with 1-second min/max, frame-generation status with base FPS, a 90-second FPS graph with a red dip line, CPU load with colour-zoned per-core bars, temperatures, clocks, GPU load/temp/VRAM, RAM and, in the Full edition, fans and UPS.
 
@@ -153,6 +153,7 @@ MSI Afterburner, if installed, has its own OSD hotkeys that can also hide the OS
 
 ## Changelog
 
+- **v29**: Graph back to the proven v26 line graph (RTSS default direction, newest at the right) with only two changes: no black box behind it and Steam's brighter green (#2BD04A). The red dip series and the mirrored/filled/bar experiments of v27-v28 are removed (v28 rendered a solid red block in game).
 - **v28**: No box at all behind the FPS graph; dips are small red bar notches at the bottom of the graph (no fill, no overlap with the green line, so the line keeps Steam's saturated #2BD04A).
 - **v27**: FPS graph styled like Steam's: newest sample at the right edge, no black box behind the graph, thin brighter green line (#2BD04A, also the max/min labels), and red filled columns under the line only where FPS dips (1-s minimum below 75 % of the average).
 - **v26**: FPS graph framed like Steam's: the dynamic range now runs exactly from the 90-s minimum to the 90-s maximum (no 10 % padding below the minimum), with a minimum span of 5 FPS or 10 % of the maximum so a steady frame rate doesn't jitter.

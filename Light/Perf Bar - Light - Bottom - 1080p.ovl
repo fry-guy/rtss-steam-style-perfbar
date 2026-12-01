@@ -1006,7 +1006,7 @@ ID=Stub
 Name=Mn
 Units=
 Format=%.2f
-Formula=((FPSLo > 0) && (FPSLo < 0.75 * FPSAvgRef)) ? 0.3 : 0
+Formula=(FPSLo > 0) && (FPSLo < 0.75 * FPSAvgRef) ? max(min((FPSLo - GLo) / GRange, 1), 0) : Gn
 Provider=HAL
 ID=Stub
 [Source128]
@@ -1070,7 +1070,7 @@ ExtentOrigin=0
 [Layer5]
 Name=Graph 1-s minimum (red line, under the green average)
 VisibilitySource=FGOff
-Text=<C=FF4040><G=Mn,0,0,1,0,1,72>
+Text=
 PositionX=586
 PositionY=1059
 ExtentX=90
@@ -1080,7 +1080,7 @@ TextColor=FF4040
 [Layer6]
 Name=FPS graph (90 s per-second average, green)
 VisibilitySource=FGOff
-Text=<C=2BD04A><G=Gn,0,0,1,0,1,64>
+Text=<G=Gn,0,0,1,0,1,0>
 PositionX=586
 PositionY=1059
 ExtentX=90
@@ -1178,7 +1178,7 @@ ExtentOrigin=0
 [Layer15]
 Name=Graph 1-s minimum (red line, under the green average) [FG on]
 VisibilitySource=FGOn
-Text=<C=FF4040><G=Mn,0,0,1,0,1,72>
+Text=
 PositionX=622
 PositionY=1059
 ExtentX=90
@@ -1188,7 +1188,7 @@ TextColor=FF4040
 [Layer16]
 Name=FPS graph (90 s per-second average, green) [FG on]
 VisibilitySource=FGOn
-Text=<C=2BD04A><G=Gn,0,0,1,0,1,64>
+Text=<G=Gn,0,0,1,0,1,0>
 PositionX=622
 PositionY=1059
 ExtentX=90
