@@ -6,11 +6,19 @@ Repo: https://github.com/fry-guy/rtss-steam-style-perfbar
 
 > Inspired by Steam's performance overlay; not affiliated with or endorsed by Valve.
 
-![Perf bar close-up (2x)](preview.png)
+**Full** (with UPS)
 
-![Full frame](preview-full.png)
+![Full, top](preview-full-top.png)
 
-*Screenshots: v19 at 1920x1200 in RTSS's DesktopOverlayHost preview (Full edition, top position). `preview-fg.png` shows the frame-generation state; `preview-lite.png` the Light edition.*
+**Medium** (PSU, no UPS)
+
+![Medium, top](preview-medium-top.png)
+
+**Light** (no FAN or power)
+
+![Light, top](preview-light-top.png)
+
+*Previews: v30, rendered from the `.ovl` files with sample values (approximate, not RTSS screenshots). Bottom versions: `preview-*-bottom.png`.*
 
 ## Editions and files
 
@@ -22,7 +30,7 @@ Three detail levels, each as **Top** (flush with the top edge, the default) and 
 | `Medium/` | `Perf Bar - Medium - Top - 1200p.ovl`, ... | As Full without the UPS section (ends with `PSU W/%`) |
 | `Light/` | `Perf Bar - Light - Top - 1200p.ovl`, ... | FPS/FG, graph, CPU, GPU, RAM only (no FAN or power), centred in both FPS-only and FG states |
 | each folder | `perfbar_atlas.png` | Image atlas: arrows, the coloured section labels (FPS, FG, CPU, GPU, RAM, FAN, PSU, UPS) in Motiva Sans ExtraBold, the red indicator dot |
-| | `preview*.png` | Screenshots (v19) |
+| | `preview-*.png` | Previews of each edition, Top and Bottom (v30) |
 
 1080p layouts are the 1200p layouts (20-thread CPU, FAN = CPU / exhaust / intake / GPU) positioned for a 1080-pixel-high screen. The layouts reference the atlas by file name only (`EmbeddedImage=perfbar_atlas.png`), so keep the PNG next to the `.ovl`. **When updating, overwrite any older `perfbar_atlas.png` in the Overlays folder**: an atlas from v20 or earlier has no PSU label or red indicator dot, so those labels silently disappear (the v25 atlas is 304x38 px).
 
