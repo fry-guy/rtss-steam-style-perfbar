@@ -1,4 +1,4 @@
-# RTSS Steam-Style Perf Bar (v31)
+# RTSS Steam-Style Perf Bar (v32)
 
 A clone of **Steam's in-game performance overlay** for **RivaTuner Statistics Server (RTSS)**, built with RTSS's OverlayEditor plugin. One slim, centred strip shows FPS with 1-second min/max, frame-generation status with base FPS, a 90-second FPS graph with a red dip line, CPU load with colour-zoned per-core bars, temperatures, clocks, GPU load/temp/VRAM, RAM and, in the Full edition, fans and UPS.
 
@@ -30,9 +30,15 @@ Three detail levels, each as **Top** (flush with the top edge, the default) and 
 | `Medium/` | `Perf Bar - Medium - Top - 1200p.ovl`, ... | As Full without the UPS section (ends with `PSU W/%`) |
 | `Light/` | `Perf Bar - Light - Top - 1200p.ovl`, ... | FPS/FG, graph, CPU, GPU, RAM only (no FAN or power), centred in both FPS-only and FG states |
 | each folder | `perfbar_atlas.png` | Image atlas: arrows, the coloured section labels (FPS, FG, CPU, GPU, RAM, FAN, PSU, UPS) in Motiva Sans ExtraBold, the red indicator dot |
-| | `preview-*.png` | Previews of each edition, Top and Bottom (v31) |
+| | `preview-*.png` | Previews of each edition, Top and Bottom, 1200p and Deck (v32) |
 
 1080p layouts are the 1200p layouts (20-thread CPU, FAN = CPU / exhaust / intake / GPU) positioned for a 1080-pixel-high screen. The layouts reference the atlas by file name only (`EmbeddedImage=perfbar_atlas.png`), so keep the PNG next to the `.ovl`. **When updating, overwrite any older `perfbar_atlas.png` in the Overlays folder**: an atlas from v20 or earlier has no PSU label or red indicator dot, so those labels silently disappear (the v25 atlas is 304x38 px).
+
+### Steam Deck / 1280x800 set
+
+Each edition also comes as `Perf Bar - <Edition> - Top|Bottom - 1280x800.ovl` for streaming to a Steam Deck (or any 1280x800 screen). It is the 1200p layout scaled to 75 % (12 px font; Full uses 11 px so it fits 1280 px even with frame generation on), with its own scaled atlas (`perfbar_atlas_deck12.png` / `perfbar_atlas_deck11.png`, keep it next to the `.ovl`). Spacing, dots and graph behave exactly like the 1200p set.
+
+**Steam Deck (1280x800)**: ![Full, Deck](preview-full-top-deck.png) ![Medium, Deck](preview-medium-top-deck.png) ![Light, Deck](preview-light-top-deck.png)
 
 ## Requirements
 
@@ -159,6 +165,7 @@ MSI Afterburner, if installed, has its own OSD hotkeys that can also hide the OS
 
 ## Changelog
 
+- **v32**: Steam Deck / 1280x800 set for all three editions, Top and Bottom (75 % scale, Full at 11 px), with previews.
 - **v31**: FPS, FG and base-FPS numbers are left-aligned after the same 13 px gap as RAM/FAN/PSU/UPS, so the label gap no longer shrinks at 3-digit frame rates (bar 11 px wider, 22 px with FG); ↑/↓ arrows raised 1 px to sit level with the digits.
 - **v30** (packaging): the 1080p layouts are now the generic 1200p layouts re-positioned for 1080p (no custom fan sensors or separate 500 W PSU model; edit the PSU constants for your own PC as described above).
 - **v30**: Red 1-second minimum line back under the green average (same line series as v26); transparent background and #2BD04A green kept.
