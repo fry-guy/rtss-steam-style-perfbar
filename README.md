@@ -34,6 +34,10 @@ Three detail levels, each as **Top** (flush with the top edge, the default) and 
 
 1080p layouts are the 1200p layouts (20-thread CPU, FAN = CPU / exhaust / intake / GPU) positioned for a 1080-pixel-high screen. The layouts reference the atlas by file name only (`EmbeddedImage=perfbar_atlas.png`), so keep the PNG next to the `.ovl`. **When updating, overwrite any older `perfbar_atlas.png` in the Overlays folder**: an atlas from v20 or earlier has no PSU label or red indicator dot, so those labels silently disappear (the v25 atlas is 304x38 px).
 
+### Extended edition (1440p)
+
+A larger 2560x1440 bar with frame generation detection that does not need Reflex, CPU and GPU busy time, input latency and coolant temperature. It has its own setup steps: see [Extended/README.md](Extended/README.md).
+
 ### Steam Deck / 1280x800 set
 
 Each edition also comes as `Perf Bar - <Edition> - Top|Bottom - 1280x800.ovl` for streaming to a Steam Deck (or any 1280x800 screen). It is the 1200p layout scaled to 75 % (12 px font; Full uses 11 px so it fits 1280 px even with frame generation on), with its own scaled atlas (`perfbar_atlas_deck12.png` / `perfbar_atlas_deck11.png`, keep it next to the `.ovl`). Spacing, dots and graph behave exactly like the 1200p set.
